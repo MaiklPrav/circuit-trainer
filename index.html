@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Интерактивный тренажёр по физике: собери электрическую цепь из батарейки, лампы, выключателя и резистора и проверь, загорится ли лампа.">
+<meta name="description" content="Интерактивный тренажёр по физике: собери электрическую цепь из батарейки, лампы, звонка, выключателя и резистора и проверь, загорится ли лампа и зазвенит ли звонок.">
 <meta name="theme-color" content="#0a222d">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjI0MzAiLz48cGF0aCBkPSJNMzUgNyAxNiAzNWgxM2wtMyAyMiAyMi0zMkgzNGwxLTE4WiIgZmlsbD0iI2ZiYmYyNCIvPjwvc3ZnPg==">
 <title>Собери электрическую цепь — мастер-класс</title>
@@ -13,7 +13,7 @@
     --panel: #0a1c25;
     --line: rgba(125, 211, 252, .16);
     --text: #e6f2f7;
-    --muted: #8da9b7;
+    --muted: #a8c1cf;
     --accent: #22d3ee;
     --accent-strong: #67e8f9;
     --amber: #fbbf24;
@@ -26,7 +26,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; font-size: 18px; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -40,6 +40,7 @@
     background-size: auto, auto, 32px 32px, 32px 32px;
     background-attachment: fixed;
     color: var(--text);
+    font-weight: 500;
     line-height: 1.5;
   }
   ::selection { background: #fbbf24; color: #1b1300; }
@@ -84,9 +85,9 @@
     gap: 8px;
     margin: 0 0 11px;
     font-family: var(--mono);
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .2em;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .17em;
     text-transform: uppercase;
     color: #67e8f9;
   }
@@ -101,7 +102,7 @@
   header h1 {
     position: relative;
     margin: 0 0 10px;
-    font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
     font-weight: 800;
     line-height: 1.16;
     letter-spacing: -.015em;
@@ -126,21 +127,22 @@
     position: relative;
     max-width: 720px;
     margin: 0 auto;
-    color: #a9c5d3;
-    font-size: clamp(.9rem, 2vw, 1.02rem);
+    color: #c1d7e2;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 600;
   }
 
   /* ---------- СЕТКА СТРАНИЦЫ ---------- */
   .layout {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 276px minmax(0, 1fr);
     gap: 18px;
     align-items: start;
-    max-width: 1160px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px 18px 28px;
   }
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 12px 24px; }
   }
 
@@ -154,7 +156,7 @@
   }
   .palette { padding: 16px 14px; }
   .workspace { min-width: 0; padding: 16px; }
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     .palette { padding: 15px 14px; }
     .workspace { padding: 14px; }
   }
@@ -166,9 +168,9 @@
     gap: 8px;
     margin: 0 0 6px;
     font-family: var(--mono);
-    font-size: .85rem;
-    font-weight: 700;
-    letter-spacing: .16em;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: #67e8f9;
   }
@@ -180,19 +182,19 @@
     background: #34d399;
     box-shadow: 0 0 0 3px rgba(52, 211, 153, .13), 0 0 10px rgba(52, 211, 153, .85);
   }
-  .palette-tip { margin: 0 0 11px; font-size: .79rem; line-height: 1.4; color: var(--muted); }
+  .palette-tip { margin: 0 0 12px; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
   .palette-list { display: flex; flex-direction: column; gap: 8px; }
   .item {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 9px;
+    padding: 10px 10px;
     border: 1px solid rgba(148, 163, 184, .18);
     border-radius: 11px;
     background: #0e2530;
-    color: #e2eef3;
-    font-size: .93rem;
-    font-weight: 600;
+    color: #eaf4f8;
+    font-size: 1rem;
+    font-weight: 700;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -224,14 +226,14 @@
   .item-code {
     flex: 0 0 auto;
     margin-left: auto;
-    padding: 3px 5px;
-    border: 1px solid rgba(94, 234, 212, .24);
+    padding: 3px 6px;
+    border: 1px solid rgba(94, 234, 212, .3);
     border-radius: 5px;
     background: rgba(8, 145, 178, .1);
-    color: #5eead4;
+    color: #82f0fb;
     font-family: var(--mono);
-    font-size: .64rem;
-    font-weight: 600;
+    font-size: .7rem;
+    font-weight: 700;
     font-style: normal;
     letter-spacing: .05em;
     line-height: 1;
@@ -242,29 +244,31 @@
     margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid rgba(125, 211, 252, .12);
-    font-size: .81rem;
-    line-height: 1.52;
-    color: #9cb4c0;
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: #bfd3dd;
   }
   .howto strong {
     display: block;
     margin-bottom: 6px;
     font-family: var(--mono);
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .12em;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .11em;
     text-transform: uppercase;
-    color: #cfe3ea;
+    color: #e2f1f6;
   }
   .howto ol { margin: 0; padding-left: 18px; }
-  .howto li { margin: 3px 0; padding-left: 1px; }
+  .howto li { margin: 4px 0; padding-left: 1px; }
   .howto li::marker { color: #fbbf24; font-family: var(--mono); font-weight: 700; }
   .howto-note {
     margin: 9px 0 0;
     padding-top: 8px;
     border-top: 1px dashed rgba(148, 163, 184, .2);
-    font-size: .77rem;
-    color: #7f99a8;
+    font-size: .86rem;
+    font-weight: 600;
+    color: #a5bdca;
   }
 
   /* ---------- ПАНЕЛЬ УПРАВЛЕНИЯ ---------- */
@@ -273,12 +277,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 9px 16px;
+    padding: 11px 18px;
     border: 1px solid transparent;
-    border-radius: 9px;
-    font-size: .9rem;
-    font-weight: 700;
-    line-height: 1.3;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
     cursor: pointer;
     transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, filter .15s, transform .05s;
   }
@@ -303,10 +307,11 @@
     gap: 7px;
     margin-left: auto;
     font-family: var(--mono);
-    font-size: .7rem;
-    letter-spacing: .06em;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    color: #7dd3fc;
+    color: #8deaf7;
     white-space: nowrap;
   }
   .mode::before {
@@ -318,7 +323,7 @@
     background: var(--accent);
     box-shadow: 0 0 9px var(--accent);
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1199px) {
     .mode { flex-basis: 100%; margin-left: 0; white-space: normal; }
   }
 
@@ -327,7 +332,8 @@
     position: relative;
     isolation: isolate;
     width: 100%;
-    height: clamp(400px, 48vw, 460px);
+    height: clamp(440px, 50vw, 500px);
+    touch-action: manipulation;
     overflow: hidden;
     border: 1px solid rgba(94, 234, 212, .26);
     border-radius: 12px;
@@ -344,9 +350,10 @@
     bottom: 9px;
     z-index: 0;
     font-family: var(--mono);
-    font-size: .58rem;
-    letter-spacing: .16em;
-    color: rgba(94, 234, 212, .33);
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    color: rgba(94, 234, 212, .45);
     pointer-events: none;
     user-select: none;
   }
@@ -366,12 +373,13 @@
     gap: 3px;
     padding: 24px;
     text-align: center;
-    color: #7893a3;
-    font-size: .9rem;
+    color: #93adbc;
+    font-size: 1.05rem;
+    font-weight: 600;
     pointer-events: none;
     user-select: none;
   }
-  .canvas-placeholder strong { font-size: 1rem; font-weight: 600; color: #b6ccd7; }
+  .canvas-placeholder strong { font-size: 1.25rem; font-weight: 700; color: #d3e6ee; }
 
   svg#wires {
     position: absolute;
@@ -416,8 +424,8 @@
     align-items: center;
     justify-content: center;
     gap: 1px;
-    width: 88px;
-    height: 88px;
+    width: 100px;
+    height: 100px;
     background: linear-gradient(180deg, #ffffff 0%, #e8f0f4 100%);
     border: 2px solid #b9cbd4;
     border-radius: 12px;
@@ -431,11 +439,11 @@
   .node::before {
     content: attr(data-code);
     position: absolute;
-    top: 5px;
-    left: 8px;
+    top: 6px;
+    left: 9px;
     font-family: var(--mono);
-    font-size: 8px;
-    font-weight: 700;
+    font-size: .56rem;
+    font-weight: 800;
     line-height: 1.2;
     letter-spacing: .04em;
     color: #6c8391;
@@ -443,9 +451,9 @@
   }
   .node:hover { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, .22), 0 8px 18px rgba(0, 0, 0, .45); }
   .node.dragging { cursor: grabbing; border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .25), 0 16px 30px rgba(0, 0, 0, .55); }
-  .node-icon { display: block; width: 46px; height: 30px; line-height: 0; pointer-events: none; }
+  .node-icon { display: block; width: 52px; height: 34px; line-height: 0; pointer-events: none; }
   .node-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .node-name { font-family: var(--mono); font-size: .68rem; font-weight: 700; line-height: 1.15; color: #142e3a; white-space: nowrap; pointer-events: none; }
+  .node-name { font-family: var(--mono); font-size: .77rem; font-weight: 800; line-height: 1.15; color: #0f2a36; white-space: nowrap; pointer-events: none; }
 
   .node--switch.is-closed {
     border-color: #34d399;
@@ -468,14 +476,45 @@
     50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, .3), 0 0 42px rgba(251, 191, 36, .9), 0 8px 18px rgba(0, 0, 0, .42); }
   }
 
+  /* Звонок: лучи расходятся в стороны, язычок вибрирует */
+  .bell-rays { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .item-icon .bell-rays { opacity: .42; }
+  .item-icon .bell-rays--far { opacity: .22; }
+  .node--bell.ringing {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%);
+    animation: bellGlow .42s ease-in-out infinite alternate;
+  }
+  .node--bell.ringing .node-icon { animation: bellVibrate .16s linear infinite; }
+  .node--bell.ringing .bell-rays { animation: bellRays .48s ease-out infinite; }
+  .node--bell.ringing .bell-rays--far { animation-delay: .24s; }
+  .node--bell.ringing .bell-body { fill: #fde047; stroke: #b45309; filter: drop-shadow(0 0 5px rgba(250, 204, 21, .95)); }
+  @keyframes bellGlow {
+    from { box-shadow: 0 0 0 3px rgba(251, 191, 36, .25), 0 0 18px rgba(251, 191, 36, .42), 0 8px 18px rgba(0, 0, 0, .42); }
+    to { box-shadow: 0 0 0 6px rgba(251, 191, 36, .3), 0 0 36px rgba(251, 191, 36, .8), 0 8px 18px rgba(0, 0, 0, .42); }
+  }
+  @keyframes bellVibrate {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-1.6px, .4px) rotate(-6deg); }
+    40% { transform: translate(1.4px, -.4px) rotate(5deg); }
+    60% { transform: translate(-1.4px, .4px) rotate(-5deg); }
+    80% { transform: translate(1.6px, -.4px) rotate(6deg); }
+  }
+  @keyframes bellRays {
+    0% { opacity: 0; transform: scale(.72); }
+    25% { opacity: 1; }
+    60% { opacity: .75; }
+    100% { opacity: 0; transform: scale(1.22); }
+  }
+
   /* Золотистые контактные площадки */
   .term {
     position: absolute;
     top: 50%;
     z-index: 3;
-    width: 24px;
-    height: 24px;
-    margin-top: -12px;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
     padding: 0;
     border: 2px solid #fffdf4;
     border-radius: 50%;
@@ -484,8 +523,9 @@
     cursor: crosshair;
     transition: background .15s, box-shadow .15s, transform .12s;
   }
-  .term--left { left: -12px; }
-  .term--right { right: -12px; }
+  .term--left { left: -16px; }
+  .term--right { right: -16px; }
+  .term::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
   .term:hover {
     background: radial-gradient(circle at 35% 30%, #fffde7 0%, #fde047 40%, #d97706 100%);
     transform: scale(1.16);
@@ -504,36 +544,38 @@
   /* ---------- ОТВЕТЫ И ПОДСКАЗКИ ---------- */
   .feedback {
     display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
+    margin-top: 14px;
+    padding: 14px 16px;
     border: 1px solid transparent;
-    border-radius: 10px;
-    font-weight: 600;
-    line-height: 1.45;
+    border-radius: 12px;
+    font-size: 1.03rem;
+    font-weight: 700;
+    line-height: 1.5;
   }
   .feedback p { margin: 0; }
   .feedback.ok { display: block; background: rgba(16, 185, 129, .13); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; box-shadow: inset 3px 0 0 #34d399; }
   .feedback.no { display: block; background: rgba(239, 68, 68, .12); border-color: rgba(248, 113, 113, .55); color: #fecaca; box-shadow: inset 3px 0 0 #f87171; }
   .feedback.info { display: block; background: rgba(14, 165, 233, .12); border-color: rgba(56, 189, 248, .5); color: #bae6fd; box-shadow: inset 3px 0 0 #38bdf8; }
-  .feedback .feedback-note { margin-top: 6px; font-weight: 500; font-size: .9em; opacity: .88; }
+  .feedback .feedback-note { margin-top: 6px; font-weight: 600; font-size: .92em; opacity: .92; }
   .hint-box {
-    margin-top: 12px;
-    padding: 11px 13px;
+    margin-top: 14px;
+    padding: 13px 15px;
     border: 1px solid rgba(125, 211, 252, .12);
     border-radius: 10px;
     background: rgba(8, 27, 36, .72);
-    color: #a5bdc9;
-    font-size: .88rem;
+    color: #bad0db;
+    font-size: .98rem;
+    font-weight: 600;
     line-height: 1.55;
   }
-  .hint-box strong { color: #d8ecf2; }
+  .hint-box strong { font-weight: 800; color: #edf8fc; }
 
   .mobile-tip { display: none; }
 
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     .palette-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .item { padding: 7px 8px; gap: 7px; font-size: .84rem; }
-    .item-icon { flex-basis: 36px; width: 36px; height: 26px; padding: 1px 3px; }
+    .item { min-height: 48px; padding: 8px 10px; gap: 8px; font-size: 1rem; }
+    .item-icon { flex-basis: 40px; width: 40px; height: 28px; padding: 1px 3px; }
     .item-code { display: none; }
     .howto { display: none; }
     .mobile-tip {
@@ -541,19 +583,40 @@
       margin: 12px 0 0;
       padding-top: 10px;
       border-top: 1px dashed rgba(148, 163, 184, .2);
-      font-size: .79rem;
+      font-size: .94rem;
+      font-weight: 600;
       line-height: 1.5;
-      color: #8fa9b8;
+      color: #bad0db;
     }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 420px) {
     .palette-list { grid-template-columns: 1fr; }
   }
 
+  @media (pointer: coarse) {
+    .term { width: 36px; height: 36px; margin-top: -18px; }
+    .term--left { left: -18px; }
+    .term--right { right: -18px; }
+    .term::before { inset: -4px; }
+    .btn { min-height: 48px; }
+    .item { min-height: 48px; }
+    button, .item, .wire-hit { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  }
+
   @media (max-width: 600px) {
-    header { padding: 24px 14px 22px; }
-    .kicker { letter-spacing: .14em; font-size: .66rem; }
-    .btn { padding: 9px 12px; }
+    header { padding: 26px 14px 24px; }
+    .kicker { letter-spacing: .13em; font-size: .73rem; }
+    .toolbar { gap: 10px; }
+    .btn { min-height: 50px; padding: 11px 14px; font-size: 1rem; }
+    #btnCheck { flex: 1 1 auto; }
+    #btnClear { flex: 0 0 auto; order: 2; }
+    #btnSwitch { flex: 1 1 100%; order: 3; }
+    .mode { flex-basis: 100%; margin-left: 0; order: 4; }
+  }
+
+  @media (max-width: 359px) {
+    /* На очень узких телефонах всех пяти элементов в один столбец: даём плате больше высоты. */
+    #canvas { height: 620px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -588,7 +651,7 @@
   </svg>
   <p class="kicker">Лаборатория электроники</p>
   <h1><span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.2 1.5 4.6 13.1h5.8l-1.1 9.4 8.9-12.1h-5.8l.8-8.9Z" fill="#211600"/></svg></span> Собери электрическую цепь</h1>
-  <p>Перетащи элементы на поле, соедини их проводами и проверь, загорится ли лампа</p>
+  <p>Перетащи элементы на поле, соедини их проводами и проверь: загорится ли лампа и зазвенит ли звонок</p>
 </header>
 
 <main class="layout">
@@ -606,9 +669,9 @@
 <li>Нажмите на контакт другого элемента — появится провод.</li>
         <li>Замкните выключатель и нажмите «Проверить цепь».</li>
       </ol>
-      <p class="howto-note">Двойной клик по элементу или проводу удаляет его.<br>Кнопка «Очистить» убирает всё с поля.</p>
+      <p class="howto-note">Добавьте в цепь звонок — при проверке он зазвенит.<br>Двойной клик по элементу или проводу удаляет его. Кнопка «Очистить» убирает всё с поля.</p>
     </div>
-   <p class="mobile-tip">Нажмите на элемент в палитре — он появится на плате. Соедините золотистые контакты двух элементов проводом. Двойное нажатие по элементу или проводу удаляет его.</p>
+   <p class="mobile-tip">Нажмите на элемент в палитре — он появится на плате. Соедините золотистые контакты двух элементов проводом и нажмите «Проверить цепь». Двойное нажатие удаляет элемент или провод.</p>
 </aside>
 
   <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -631,7 +694,7 @@
     <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 
     <div class="hint-box" id="hintBox">
-      💡 <strong>Подсказка:</strong> чтобы лампа загорелась, нужна замкнутая цепь: батарейка → лампа → выключатель → обратно к батарейке. Выключатель должен быть замкнут.
+      💡 <strong>Подсказка:</strong> нужна замкнутая цепь: батарейка → лампа и звонок → выключатель → обратно к батарейке. Выключатель должен быть замкнут — тогда лампа загорится, а звонок зазвенит.
     </div>
   </section>
 </main>
@@ -641,9 +704,9 @@
   'use strict';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const NODE_W = 88;
-  const NODE_H = 88;
-  const EDGE_PAD = 16;
+  const NODE_W = 100;
+  const NODE_H = 100;
+  const EDGE_PAD = 20;
 
   const canvas = document.getElementById('canvas');
   const wiresSvg = document.getElementById('wires');
@@ -668,7 +731,18 @@
       <path d="M19.8 11.6l8.4 6.8M28.2 11.6l-8.4 6.8" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
       <path d="M19.5 28.5h9M21 31h6" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
     </svg>`,
-    resistor: `<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+    bell: `<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+      <g class="bell-rays bell-rays--near" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round">
+        <path d="M8 10.8c-1.8 2.8-1.7 6.5.2 9.4M40 10.8c1.8 2.8 1.7 6.5-.2 9.4"/>
+      </g>
+      <g class="bell-rays bell-rays--far" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round">
+        <path d="M4 8.3c-2.6 3.8-2.6 8.8-.1 12.9M44 8.3c2.6 3.8 2.6 8.8.1 12.9"/>
+      </g>
+      <path class="bell-body" d="M24 5.1c-5.5 0-8.9 4.2-8.9 9.6v4.8l-3.3 3.6h24.4l-3.3-3.6v-4.8c0-5.4-3.4-9.6-8.9-9.6Z" fill="#fbbf24" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M24 5.1V3.2" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="24" cy="26.8" r="2.7" fill="#334155"/>
+    </svg>`,
+ resistor: `<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false">
       <path d="M3 16h6l3.2-7.5 6.1 15 6.1-15 6.1 15 6.1-15 3.2 7.5H45" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     </svg>`
   };
@@ -690,6 +764,7 @@
     battery: { name: 'Батарейка', code: 'BT' },
     lamp: { name: 'Лампа', code: 'HL' },
     switch: { name: 'Выключатель', code: 'SA' },
+    bell: { name: 'Звонок', code: 'HA' },
     resistor: { name: 'Резистор', code: 'R' }
   };
 
@@ -777,7 +852,7 @@
     }
 
     const battery = state.nodes.find(n => n.type === 'battery');
-    if (!battery) return { short: false, litLampIds: [], hotWireIds: [], shortWireIds: [] };
+    if (!battery) return { short: false, litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: [] };
 
     const S = dsu.find(keyOf(battery.id, 0));
     const T = dsu.find(keyOf(battery.id, 1));
@@ -786,6 +861,7 @@
       return {
         short: true,
         litLampIds: [],
+    ringingBellIds: [],
         hotWireIds: [],
         shortWireIds: state.wires.filter(w => dsu.find(w.a) === S).map(w => w.id)
       };
@@ -793,7 +869,7 @@
 
     const edges = [];
     for (const n of state.nodes) {
-      if (n.type !== 'lamp' && n.type !== 'resistor') continue;
+      if (n.type !== 'lamp' && n.type !== 'resistor' && n.type !== 'bell') continue;
       const u = dsu.find(keyOf(n.id, 0));
       const v = dsu.find(keyOf(n.id, 1));
       if (u !== v) edges.push({ node: n, u, v });
@@ -815,7 +891,7 @@
         if (!reached.has(v)) { reached.add(v); stack.push(v); }
       }
     }
-    if (!reached.has(T)) return { short: false, litLampIds: [], hotWireIds: [], shortWireIds: [] };
+    if (!reached.has(T)) return { short: false, litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: [] };
 
     const unknown = [...reached].filter(n => n !== S && n !== T);
     const index = new Map(unknown.map((n, i) => [n, i]));
@@ -846,19 +922,21 @@
     unknown.forEach((net, i) => V.set(net, x[i]));
 
     const litLampIds = [];
-    const activeNets = new Set();
+  const ringingBellIds = [];
+  const activeNets = new Set();
     for (const e of edges) {
       if (Math.abs(V.get(e.u) - V.get(e.v)) > 1e-9) {
         activeNets.add(e.u);
         activeNets.add(e.v);
         if (e.node.type === 'lamp') litLampIds.push(e.node.id);
+      if (e.node.type === 'bell') ringingBellIds.push(e.node.id);
       }
     }
     const hotWireIds = state.wires
       .filter(w => activeNets.has(dsu.find(w.a)))
       .map(w => w.id);
 
-    return { short: false, litLampIds, hotWireIds, shortWireIds: [] };
+    return { short: false, litLampIds, ringingBellIds, hotWireIds, shortWireIds: [] };
   }
 
   // ---------- ПРОВЕРКА ЦЕПИ ----------
@@ -867,9 +945,10 @@
     const wires = state.wires;
     const batteries = nodes.filter(n => n.type === 'battery');
     const lamps = nodes.filter(n => n.type === 'lamp');
+    const bells = nodes.filter(n => n.type === 'bell');
 
     const result = (kind, message, extra = {}) => Object.assign({
-      kind, message, note: '', litLampIds: [], hotWireIds: [], shortWireIds: []
+      kind, message, note: '', litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: []
     }, extra);
 
     if (nodes.length === 0) {
@@ -878,8 +957,8 @@
     if (batteries.length === 0) {
       return result('no', 'Нет источника тока. Добавьте батарейку — без неё ток не пойдёт.');
     }
-    if (lamps.length === 0) {
-      return result('no', 'Нет нагрузки. Добавьте лампу — она покажет, идёт ли ток.');
+    if (lamps.length === 0 && bells.length === 0) {
+      return result('no', 'Нет нагрузки. Добавьте лампу или звонок — они покажут, идёт ли ток.');
     }
     if (batteries.length > 1) {
       return result('info', 'Для опыта нужна одна батарейка. Уберите лишние — и можно проверять цепь.');
@@ -889,21 +968,37 @@
 
     if (actual.short) {
       return result('no',
-        'Короткое замыкание! Контакты батарейки соединены напрямую, ток идёт мимо лампы. Уберите лишний провод или разомкните выключатель.',
+        'Короткое замыкание! Контакты батарейки соединены напрямую, ток идёт мимо лампы и звонка. Уберите лишний провод или разомкните выключатель.',
         { shortWireIds: actual.shortWireIds });
     }
 
-    if (actual.litLampIds.length > 0) {
-      const message = actual.litLampIds.length === 1
-        ? '✅ Цепь замкнута! Ток идёт от батарейки через лампу и возвращается обратно. Именно так работает любое электронное устройство.'
-        : '✅ Цепь замкнута! Ток идёт от батарейки через лампы и возвращается обратно. Именно так работает любое электронное устройство.';
-      const unlit = lamps.length - actual.litLampIds.length;
-      const note = unlit > 0
-        ? 'Не все лампы на поле участвуют в работе цепи: проверьте, подключены ли они.'
+    const litCount = actual.litLampIds.length;
+    const ringCount = actual.ringingBellIds.length;
+    if (litCount > 0 || ringCount > 0) {
+      let message;
+      if (litCount > 0 && ringCount > 0) {
+        const lampsPhrase = litCount === 1 ? 'лампа горит' : 'лампы горят';
+        const bellPhrase = ringCount === 1 ? 'звонок звенит' : 'звонки звенят';
+        const phrase = lampsPhrase + ', ' + bellPhrase;
+        message = '✅ Цепь замкнута! ' + phrase.charAt(0).toUpperCase() + phrase.slice(1) + ': ток идёт от батарейки через нагрузку и возвращается обратно. Именно так работает любое электронное устройство.';
+      } else if (litCount > 0) {
+        message = litCount === 1
+          ? '✅ Цепь замкнута! Ток идёт от батарейки через лампу и возвращается обратно. Именно так работает любое электронное устройство.'
+          : '✅ Цепь замкнута! Ток идёт от батарейки через лампы и возвращается обратно. Именно так работает любое электронное устройство.';
+      } else {
+        message = ringCount === 1
+          ? '✅ Цепь замкнута! Звонок звенит: ток идёт от батарейки через звонок и возвращается обратно.'
+          : '✅ Цепь замкнута! Звонки звенят: ток идёт от батарейки через звонки и возвращается обратно.';
+      }
+      const silentLamps = lamps.length - litCount;
+      const silentBells = bells.length - ringCount;
+      const note = (silentLamps > 0 || silentBells > 0)
+        ? 'Не все элементы на поле участвуют в работе цепи: проверьте, подключены ли они.'
         : '';
       return result('ok', message, {
         note,
         litLampIds: actual.litLampIds,
+        ringingBellIds: actual.ringingBellIds,
         hotWireIds: actual.hotWireIds
       });
     }
@@ -912,11 +1007,11 @@
     const openSwitches = switches.filter(n => !n.closed);
     if (openSwitches.length > 0) {
       const allClosed = analyzeNetwork(true);
-      if (allClosed.litLampIds.length > 0) {
-        return result('info', 'Цепь собрана, но выключатель разомкнут. Нажмите «Переключить выключатель» — и лампа загорится!');
+      if (allClosed.litLampIds.length > 0 || allClosed.ringingBellIds.length > 0) {
+        return result('info', 'Цепь собрана, но выключатель разомкнут. Нажмите «Переключить выключатель» — и цепь заработает!');
       }
       if (allClosed.short) {
-        return result('no', 'Выключатель разомкнут. Если его замкнуть, ток пойдёт мимо лампы — получится короткое замыкание. Проверьте провода.');
+        return result('no', 'Выключатель разомкнут. Если его замкнуть, ток пойдёт мимо нагрузки — получится короткое замыкание. Проверьте провода.');
       }
     }
 
@@ -931,7 +1026,7 @@
     const b0 = countAt(battery, 0);
     const b1 = countAt(battery, 1);
     if (b0 + b1 === 0) {
-      return result('no', 'Батарейка пока ни к чему не подключена. Проводами соедините её с лампой.');
+      return result('no', 'Батарейка пока ни к чему не подключена. Проводами соедините её с лампой или звонком.');
     }
     if (b0 === 0 || b1 === 0) {
       return result('no', 'Батарейка подключена не полностью: один её контакт свободен. Нужен провод от каждого контакта.');
@@ -957,12 +1052,121 @@
       }
     }
 
-    return result('no', 'Цепь не замкнута: от батарейки к лампе нет замкнутого пути. Проверьте провода.');
+    return result('no', 'Цепь не замкнута: от батарейки к нагрузке нет замкнутого пути. Проверьте провода.');
   }
 
   // ---------- ОТОБРАЖЕНИЕ РЕЗУЛЬТАТА ----------
+  // Классический дверной звонок «динь-дон»: два нисходящих тона с колокольчиковыми обертонами.
+  // Звук синтезируется прямо в браузере — на телефоне он идёт из динамика, без интернета и файлов.
+  const BELL_RING_MS = 1950;
+  let audioContext = null;
+  let activeBellSound = null;
+  let bellVisualTimer = null;
+
+  function getBellAudioContext() {
+    if (audioContext) return audioContext;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try { audioContext = new AudioCtx(); } catch (error) { audioContext = null; }
+    return audioContext;
+  }
+
+  function scheduleDoorbell(ctx, destination, startTime) {
+    const output = ctx.createGain();
+    output.gain.value = 1;
+    output.connect(destination);
+    const oscillators = [];
+    const notes = [
+      // «Динь» — верхняя нота, «дон» — нижняя, на терцию ниже.
+      { freq: 1046.5, at: startTime, volume: 0.22, decays: [1.0, 0.62, 0.44, 0.3, 0.2] },
+      { freq: 830.61, at: startTime + 0.46, volume: 0.25, decays: [1.35, 0.8, 0.55, 0.38, 0.26] }
+    ];
+    const partials = [
+      { ratio: 1, gain: 1 },
+      { ratio: 2, gain: 0.36 },
+      { ratio: 2.76, gain: 0.22 },
+      { ratio: 4.07, gain: 0.13 },
+      { ratio: 5.4, gain: 0.06 }
+    ];
+    for (const note of notes) {
+      for (let p = 0; p < partials.length; p++) {
+        const partial = partials[p];
+        const decay = note.decays[p];
+        // Два чуть расстроенных синуса на каждый обертон дают дрожание металлического язычка.
+        for (const fine of [-0.0011, 0.0011]) {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = note.freq * partial.ratio * (1 + fine);
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, note.at);
+          env.gain.exponentialRampToValueAtTime(note.volume * partial.gain * 0.5, note.at + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0001, note.at + decay);
+          osc.connect(env);
+          env.connect(output);
+          osc.start(note.at);
+          osc.stop(note.at + decay + 0.03);
+          oscillators.push(osc);
+        }
+      }
+    }
+    return { master: output, oscillators, endsAt: notes[1].at + Math.max(...notes[1].decays) + 0.03 };
+  }
+
+  function stopBellSound() {
+    const wasRinging = bellVisualTimer !== null || activeBellSound !== null;
+    if (bellVisualTimer !== null) {
+      clearTimeout(bellVisualTimer);
+      bellVisualTimer = null;
+    }
+    if (wasRinging && navigator.vibrate) {
+      try { navigator.vibrate(0); } catch (error) { /* вибрация не поддерживается */ }
+    }
+    if (!activeBellSound) return;
+    const sound = activeBellSound;
+    activeBellSound = null;
+    try {
+      const now = sound.ctx.currentTime;
+      sound.master.gain.cancelScheduledValues(now);
+      sound.master.gain.setValueAtTime(sound.master.gain.value, now);
+      sound.master.gain.linearRampToValueAtTime(0, now + 0.06);
+      for (const osc of sound.oscillators) {
+        try { osc.stop(now + 0.09); } catch (error) { /* уже остановлен */ }
+      }
+      setTimeout(() => { try { sound.master.disconnect(); } catch (error) { /* уже отключён */ } }, 180);
+    } catch (error) { /* контекст уже закрыт */ }
+  }
+
+  function playBellSound() {
+    stopBellSound();
+    const ctx = getBellAudioContext();
+    if (!ctx) return 0;
+    try {
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const startTime = ctx.currentTime + 0.04;
+      const scheduled = scheduleDoorbell(ctx, ctx.destination, startTime);
+      activeBellSound = { ctx, master: scheduled.master, oscillators: scheduled.oscillators, endsAt: scheduled.endsAt };
+      if (navigator.vibrate) {
+        try { navigator.vibrate([90, 370, 160]); } catch (error) { /* вибрация не поддерживается */ }
+      }
+      return Math.max(600, (scheduled.endsAt - ctx.currentTime) * 1000);
+    } catch (error) {
+      activeBellSound = null;
+      return 0;
+    }
+  }
+
+  function getAudioState() {
+    return {
+      supported: !!(window.AudioContext || window.webkitAudioContext),
+      contextState: audioContext ? audioContext.state : 'none',
+      ringing: bellVisualTimer !== null,
+      activeOscillators: activeBellSound ? activeBellSound.oscillators.length : 0
+    };
+  }
+
   function resetVisuals() {
-    for (const n of state.nodes) n.el.classList.remove('lit');
+    stopBellSound();
+    for (const n of state.nodes) n.el.classList.remove('lit', 'ringing');
     for (const w of state.wires) w.line.classList.remove('hot', 'short');
   }
 
@@ -985,17 +1189,39 @@
     }
   }
 
+  function revealFeedbackIfNeeded() {
+    const rect = feedback.getBoundingClientRect();
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if (rect.top < 0 || rect.bottom > viewportHeight) {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      feedback.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
+    }
+  }
+
   function checkCircuit() {
     resetVisuals();
     const answer = evaluateCircuit();
     for (const n of state.nodes) {
       if (answer.litLampIds.includes(n.id)) n.el.classList.add('lit');
+      if (answer.ringingBellIds.includes(n.id)) n.el.classList.add('ringing');
     }
     for (const w of state.wires) {
       if (answer.hotWireIds.includes(w.id)) w.line.classList.add('hot');
       if (answer.shortWireIds.includes(w.id)) w.line.classList.add('short');
     }
     showFeedback(answer.kind, answer.message, answer.note);
+    if (answer.ringingBellIds.length > 0) {
+      const durationMs = playBellSound();
+      bellVisualTimer = setTimeout(() => {
+        for (const n of state.nodes) n.el.classList.remove('ringing');
+        bellVisualTimer = null;
+        if (activeBellSound) {
+          try { activeBellSound.master.disconnect(); } catch (error) { /* уже отключён */ }
+          activeBellSound = null;
+        }
+      }, durationMs > 0 ? Math.max(durationMs, 900) : BELL_RING_MS);
+    }
+    revealFeedbackIfNeeded();
   }
 
   // ---------- ПРОВОДА ----------
@@ -1137,8 +1363,26 @@
       battery: [0.16, 0.32],
       lamp: [0.44, 0.28],
       switch: [0.69, 0.42],
+ bell: [0.22, 0.70],
       resistor: [0.46, 0.68]
     };
+    const narrow = canvas.clientWidth < 304; // один столбец на самых узких телефонах (до 359 px)
+    if (narrow) {
+      // Очень узкий экран: помещаем элементы одним столбцом сверху вниз.
+      const centerX = (EDGE_PAD + maxX) / 2;
+      for (let y = EDGE_PAD; y <= maxY + 0.001; y += 4) {
+        let rowBest = null;
+        for (let x = EDGE_PAD; x <= maxX + 0.001; x += 10) {
+          const occupied = state.nodes.some(n =>
+            Math.abs(n.x - x) < NODE_W + 52 && Math.abs(n.y - y) < NODE_H + 12);
+          if (occupied) continue;
+          if (rowBest === null || Math.abs(x - centerX) < Math.abs(rowBest - centerX)) rowBest = x;
+        }
+        if (rowBest !== null) return { x: Math.round(rowBest), y: Math.round(y) };
+      }
+      return { x: Math.round((EDGE_PAD + maxX) / 2), y: Math.round(maxY) };
+    }
+
     const a = anchors[type] || [0.5, 0.5];
     const tx = Math.min(maxX, Math.max(EDGE_PAD, W * a[0] - NODE_W / 2));
     const ty = Math.min(maxY, Math.max(EDGE_PAD, H * a[1] - NODE_H / 2));
@@ -1149,7 +1393,7 @@
     for (let y = EDGE_PAD; y <= maxY + 0.001; y += step) {
       for (let x = EDGE_PAD; x <= maxX + 0.001; x += step) {
         const occupied = state.nodes.some(n =>
-          Math.abs(n.x - x) < NODE_W + 30 && Math.abs(n.y - y) < NODE_H + 10);
+          Math.abs(n.x - x) < NODE_W + 52 && Math.abs(n.y - y) < NODE_H + 12);
         if (occupied) continue;
         const dist = (x - tx) * (x - tx) + (y - ty) * (y - ty);
         if (dist < bestDist) {
@@ -1245,6 +1489,7 @@
       dy: event.clientY - r.top - node.y,
       startX: event.clientX,
       startY: event.clientY,
+      pointerType: event.pointerType,
       moved: false
     };
     try { node.el.setPointerCapture(event.pointerId); } catch (error) { /* синтетические события */ }
@@ -1254,7 +1499,8 @@
   function onPointerMove(event) {
     if (!drag || event.pointerId !== drag.pointerId) return;
     if (!drag.moved) {
-      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <= 3) return;
+      const slop = drag.pointerType === 'mouse' ? 3 : 10;
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <= slop) return;
       drag.moved = true;
     }
     const r = wiresSvg.getBoundingClientRect();
@@ -1281,6 +1527,7 @@
   }
 
   function fitNodesToCanvas() {
+    if (canvas.clientWidth < NODE_W + 2 * EDGE_PAD || canvas.clientHeight < NODE_H + 2 * EDGE_PAD) return;
     for (const n of state.nodes) {
       const pos = clampNodePosition(n.x, n.y);
       if (pos.x !== n.x || pos.y !== n.y) {
@@ -1442,7 +1689,11 @@
     removeNode,
     redrawWires,
     toggleAllSwitches,
-    setSwitchState
+    setSwitchState,
+    getAudioState,
+    playBellSound,
+    stopBellSound,
+    scheduleDoorbell
   };
 })();
 </script>
