@@ -556,20 +556,7 @@
   .feedback.ok { display: block; background: rgba(16, 185, 129, .13); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; box-shadow: inset 3px 0 0 #34d399; }
   .feedback.no { display: block; background: rgba(239, 68, 68, .12); border-color: rgba(248, 113, 113, .55); color: #fecaca; box-shadow: inset 3px 0 0 #f87171; }
   .feedback.info { display: block; background: rgba(14, 165, 233, .12); border-color: rgba(56, 189, 248, .5); color: #bae6fd; box-shadow: inset 3px 0 0 #38bdf8; }
-  .feedback .feedback-note { margin-top: 6px; font-weight: 600; font-size: .92em; opacity: .92; }
-  .hint-box {
-    margin-top: 14px;
-    padding: 13px 15px;
-    border: 1px solid rgba(125, 211, 252, .12);
-    border-radius: 10px;
-    background: rgba(8, 27, 36, .72);
-    color: #bad0db;
-    font-size: .98rem;
-    font-weight: 600;
-    line-height: 1.55;
-  }
-  .hint-box strong { font-weight: 800; color: #edf8fc; }
-
+  .feedback .feedback-note { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .28); font-weight: 700; font-size: .95em; opacity: .97; }
   /* ---------- QR-КОД ДЛЯ ПЕРЕХОДА НА ТРЕНАЖЁР ---------- */
   .qr-panel {
     display: flex;
@@ -738,9 +725,6 @@
 
     <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 
-    <div class="hint-box" id="hintBox">
-      💡 <strong>Совет:</strong> пробуйте разные соединения и нажимайте «Проверить цепь». Если что-то подключено неверно, тренажёр объяснит, в чём проблема, и даст подсказку.
-    </div>
 
   </section>
 </main>
@@ -1106,17 +1090,30 @@
     if (weakLamps > 0 || weakBells > 0) {
       if (weakLamps > 0 && weakBells > 0) {
         return result('no',
-          'Лампа и звонок не работают: им не хватает напряжения. При последовательном соединении напряжение батарейки делится между приборами, и его не хватает каждому. Лампа и звонок работают только при параллельном соединении: подключите каждый прибор к обоим контактам батарейки.',
-          { hotWireIds: actual.hotWireIds, underpoweredLampIds: actual.underpoweredLampIds, underpoweredBellIds: actual.underpoweredBellIds });
+          'В чём проблема? Лампа и звонок не работают: им не хватает напряжения. При последовательном соединении напряжение батарейки делится между приборами, и его не хватает каждому.',
+          {
+            note: 'Подсказка: лампа и звонок работают только при параллельном соединении. Подключите каждый прибор к обоим контактам батарейки (через выключатель).',
+            hotWireIds: actual.hotWireIds,
+            underpoweredLampIds: actual.underpoweredLampIds,
+            underpoweredBellIds: actual.underpoweredBellIds
+          });
       }
       if (weakLamps > 0) {
         return result('no',
-          'Лампе не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится. Лампа работает только при параллельном соединении — подключите её к обоим контактам батарейки (через выключатель).',
-          { hotWireIds: actual.hotWireIds, underpoweredLampIds: actual.underpoweredLampIds });
+          'В чём проблема? Лампе не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится.',
+          {
+            note: 'Подсказка: лампа работает только при параллельном соединении — подключите её к обоим контактам батарейки (через выключатель).',
+            hotWireIds: actual.hotWireIds,
+            underpoweredLampIds: actual.underpoweredLampIds
+          });
       }
       return result('no',
-        'Звонку не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится. Звонок работает только при параллельном соединении — подключите его к обоим контактам батарейки (через выключатель).',
-        { hotWireIds: actual.hotWireIds, underpoweredBellIds: actual.underpoweredBellIds });
+        'В чём проблема? Звонку не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится.',
+        {
+          note: 'Подсказка: звонок работает только при параллельном соединении — подключите его к обоим контактам батарейки (через выключатель).',
+          hotWireIds: actual.hotWireIds,
+          underpoweredBellIds: actual.underpoweredBellIds
+        });
     }
 
     const counts = new Map();
