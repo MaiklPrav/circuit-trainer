@@ -570,6 +570,68 @@
   }
   .hint-box strong { font-weight: 800; color: #edf8fc; }
 
+  /* ---------- ОПИСАНИЕ ПРОБЛЕМЫ: ЛАМПА И ЗВОНОК ТОЛЬКО ПАРАЛЛЕЛЬНО ---------- */
+  .problem-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid rgba(251, 191, 36, .34);
+    border-radius: 10px;
+    background: rgba(251, 191, 36, .075);
+    color: #f5dfae;
+    font-size: .96rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .problem-box .problem-title { margin: 0 0 6px; font-weight: 800; color: #fde68a; }
+  .problem-box p { margin: 0; }
+  .problem-box p + p { margin-top: 6px; }
+  .problem-box strong { font-weight: 800; color: #fff3c4; }
+
+  /* ---------- QR-КОД ДЛЯ ПЕРЕХОДА НА ТРЕНАЖЁР ---------- */
+  .qr-panel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: calc(100% - 36px);
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    padding: 18px 22px;
+    background:
+      radial-gradient(circle at 10% 50%, rgba(34, 211, 238, .09), transparent 17rem),
+      linear-gradient(180deg, #0b1e28 0%, #081820 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .055);
+  }
+  .qr-link-wrap { flex: 0 0 auto; display: block; border-radius: 14px; color: inherit; text-decoration: none; }
+  .qr-link-wrap:focus-visible { outline: 3px solid rgba(34, 211, 238, .65); outline-offset: 4px; }
+  .qr-code {
+    display: block;
+    width: 188px;
+    height: 188px;
+    padding: 10px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 10px 24px rgba(0, 0, 0, .35), 0 0 26px rgba(34, 211, 238, .1);
+    transition: box-shadow .15s, transform .15s;
+  }
+  .qr-link-wrap:hover .qr-code { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(125, 234, 255, .55), 0 10px 24px rgba(0, 0, 0, .35), 0 0 32px rgba(34, 211, 238, .22); }
+  .qr-text { flex: 1; min-width: 0; }
+  .qr-label { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #67e8f9; }
+  .qr-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .13), 0 0 10px rgba(52, 211, 153, .85); }
+  .qr-title { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; color: #f1f9fd; text-wrap: balance; }
+  .qr-desc { max-width: 720px; margin: 0 0 10px; font-size: 1rem; font-weight: 600; line-height: 1.55; color: #b6cedb; }
+  .qr-url { display: inline-block; padding-bottom: 2px; font-family: var(--mono); font-size: .95rem; font-weight: 700; line-height: 1.35; color: #7deefc; text-decoration: none; border-bottom: 1px dashed rgba(125, 211, 252, .45); overflow-wrap: anywhere; }
+  .qr-url:hover, .qr-url:focus-visible { color: #ffffff; border-bottom-color: #7deefc; }
+  @media (max-width: 720px) {
+    .qr-panel { width: calc(100% - 24px); flex-direction: column; align-items: center; gap: 14px; padding: 18px 16px; text-align: center; }
+    .qr-code { width: 180px; height: 180px; padding: 8px; }
+    .qr-text { display: flex; flex-direction: column; align-items: center; }
+    .qr-label { justify-content: center; }
+    .qr-title { font-size: 1.4rem; }
+    .qr-desc { font-size: .97rem; }
+  }
+
   .mobile-tip { display: none; }
 
   @media (max-width: 900px) {
@@ -671,7 +733,7 @@
       </ol>
       <p class="howto-note">Добавьте в цепь звонок — при проверке он зазвенит.<br>Двойной клик по элементу или проводу удаляет его. Кнопка «Очистить» убирает всё с поля.</p>
     </div>
-   <p class="mobile-tip">Нажмите на элемент в палитре — он появится на плате. Соедините золотистые контакты двух элементов проводом и нажмите «Проверить цепь». Двойное нажатие удаляет элемент или провод.</p>
+   <p class="mobile-tip">Нажмите на элемент в палитре — он появится на плате. Соедините золотистые контакты проводом и нажмите «Проверить цепь». Лампу и звонок подключайте параллельно. Двойное нажатие удаляет элемент или провод.</p>
 </aside>
 
   <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -694,10 +756,28 @@
     <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 
     <div class="hint-box" id="hintBox">
-      💡 <strong>Подсказка:</strong> нужна замкнутая цепь: батарейка → лампа и звонок → выключатель → обратно к батарейке. Выключатель должен быть замкнут — тогда лампа загорится, а звонок зазвенит.
+      💡 <strong>Подсказка:</strong> соберите замкнутую цепь с батарейкой и выключателем, а лампу и звонок подключите параллельно. Замкните выключатель и нажмите «Проверить цепь» — тогда лампа загорится, а звонок зазвенит.
+    </div>
+
+    <div class="problem-box" id="problemBox" role="note">
+      <p class="problem-title">⚠️ В чём проблема?</p>
+      <p>Лампа и звонок работают <strong>только при параллельном соединении</strong>. При последовательном включении напряжение батарейки делится между ними, и его не хватает: лампа не горит, звонок молчит.</p>
+      <p><strong>Как правильно:</strong> подключите лампу и звонок параллельно — каждый прибор должен быть соединён с обоими контактами батарейки (через выключатель).</p>
     </div>
   </section>
 </main>
+
+<section class="qr-panel" id="qr" aria-labelledby="qrTitle">
+  <a class="qr-link-wrap" href="https://maiklprav.github.io/circuit-trainer/" target="_blank" rel="noopener">
+    <svg class="qr-code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR-код для перехода на тренажёр: https://maiklprav.github.io/circuit-trainer/"><rect width="41" height="41" fill="#ffffff"/><path fill="#071820" d="M4 4h7v1h-7zM16 4h3v1h-3zM20 4h8v1h-8zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h2v1h-2zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h3v1h-3zM26 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM16 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM15 9h1v1h-1zM18 9h2v1h-2zM23 9h2v1h-2zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM15 11h4v1h-4zM20 11h2v1h-2zM23 11h1v1h-1zM27 11h2v1h-2zM5 12h3v1h-3zM9 12h2v1h-2zM17 12h6v1h-6zM24 12h2v1h-2zM27 12h1v1h-1zM34 12h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h2v1h-2zM23 13h5v1h-5zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h6v1h-6zM20 14h2v1h-2zM25 14h1v1h-1zM27 14h2v1h-2zM30 14h4v1h-4zM35 14h2v1h-2zM5 15h2v1h-2zM9 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h2v1h-2zM22 15h2v1h-2zM26 15h2v1h-2zM29 15h3v1h-3zM33 15h1v1h-1zM35 15h2v1h-2zM5 16h6v1h-6zM12 16h3v1h-3zM17 16h2v1h-2zM20 16h1v1h-1zM22 16h2v1h-2zM26 16h4v1h-4zM32 16h2v1h-2zM35 16h2v1h-2zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h2v1h-2zM22 17h3v1h-3zM31 17h1v1h-1zM33 17h3v1h-3zM4 18h2v1h-2zM7 18h2v1h-2zM10 18h2v1h-2zM13 18h4v1h-4zM23 18h1v1h-1zM25 18h2v1h-2zM30 18h4v1h-4zM5 19h3v1h-3zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h2v1h-2zM17 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM29 19h6v1h-6zM4 20h1v1h-1zM10 20h3v1h-3zM14 20h5v1h-5zM21 20h2v1h-2zM24 20h4v1h-4zM29 20h2v1h-2zM32 20h3v1h-3zM5 21h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM15 21h5v1h-5zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h5v1h-5zM32 21h2v1h-2zM35 21h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM15 22h1v1h-1zM19 22h2v1h-2zM24 22h2v1h-2zM31 22h2v1h-2zM34 22h1v1h-1zM4 23h1v1h-1zM7 23h3v1h-3zM12 23h2v1h-2zM18 23h4v1h-4zM23 23h1v1h-1zM26 23h2v1h-2zM29 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM8 24h5v1h-5zM17 24h4v1h-4zM22 24h4v1h-4zM27 24h2v1h-2zM33 24h3v1h-3zM4 25h1v1h-1zM6 25h1v1h-1zM12 25h2v1h-2zM15 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h3v1h-3zM27 25h1v1h-1zM29 25h2v1h-2zM33 25h1v1h-1zM36 25h1v1h-1zM6 26h2v1h-2zM9 26h4v1h-4zM14 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM27 26h3v1h-3zM31 26h2v1h-2zM34 26h3v1h-3zM5 27h3v1h-3zM11 27h3v1h-3zM16 27h1v1h-1zM21 27h4v1h-4zM32 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM7 28h2v1h-2zM10 28h2v1h-2zM15 28h3v1h-3zM21 28h2v1h-2zM26 28h7v1h-7zM35 28h2v1h-2zM12 29h2v1h-2zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM25 29h4v1h-4zM32 29h2v1h-2zM4 30h7v1h-7zM18 30h3v1h-3zM22 30h2v1h-2zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM19 31h10v1h-10zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h16v1h-16zM34 32h3v1h-3zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM26 33h2v1h-2zM31 33h1v1h-1zM33 33h4v1h-4zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM17 34h3v1h-3zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h2v1h-2zM16 35h1v1h-1zM18 35h4v1h-4zM23 35h1v1h-1zM27 35h6v1h-6zM36 35h1v1h-1zM4 36h7v1h-7zM14 36h1v1h-1zM17 36h2v1h-2zM25 36h3v1h-3zM32 36h1v1h-1zM34 36h1v1h-1z"/></svg>
+  </a>
+  <div class="qr-text">
+    <p class="qr-label">QR-переход</p>
+    <h2 class="qr-title" id="qrTitle">Открыть тренажёр на телефоне</h2>
+    <p class="qr-desc">Наведите камеру телефона на QR-код — откроется эта же страница. Можно также нажать на код или воспользоваться ссылкой.</p>
+    <a class="qr-url" href="https://maiklprav.github.io/circuit-trainer/" target="_blank" rel="noopener">maiklprav.github.io/circuit-trainer/</a>
+  </div>
+</section>
 
 <script>
 (() => {
@@ -838,6 +918,8 @@
   // Лампа и резистор — проводящие ветви с одинаковым сопротивлением. Считаем потенциалы узлов,
   // когда один контакт батарейки имеет потенциал 1, а второй — 0.
   // Лампа горит, если напряжение на ней не равно нулю.
+  const OPERATING_VOLTAGE = 0.9; // доля напряжения батарейки, нужная лампе и звонку для работы
+
   function analyzeNetwork(allClosed) {
     const dsu = new DSU();
     for (const n of state.nodes) {
@@ -851,8 +933,12 @@
       }
     }
 
+    const emptyResult = () => ({
+      short: false, litLampIds: [], ringingBellIds: [], underpoweredLampIds: [], underpoweredBellIds: [],
+      hotWireIds: [], shortWireIds: []
+    });
     const battery = state.nodes.find(n => n.type === 'battery');
-    if (!battery) return { short: false, litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: [] };
+    if (!battery) return emptyResult();
 
     const S = dsu.find(keyOf(battery.id, 0));
     const T = dsu.find(keyOf(battery.id, 1));
@@ -861,7 +947,9 @@
       return {
         short: true,
         litLampIds: [],
-    ringingBellIds: [],
+        ringingBellIds: [],
+        underpoweredLampIds: [],
+        underpoweredBellIds: [],
         hotWireIds: [],
         shortWireIds: state.wires.filter(w => dsu.find(w.a) === S).map(w => w.id)
       };
@@ -891,7 +979,7 @@
         if (!reached.has(v)) { reached.add(v); stack.push(v); }
       }
     }
-    if (!reached.has(T)) return { short: false, litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: [] };
+    if (!reached.has(T)) return emptyResult();
 
     const unknown = [...reached].filter(n => n !== S && n !== T);
     const index = new Map(unknown.map((n, i) => [n, i]));
@@ -922,21 +1010,31 @@
     unknown.forEach((net, i) => V.set(net, x[i]));
 
     const litLampIds = [];
-  const ringingBellIds = [];
-  const activeNets = new Set();
+    const ringingBellIds = [];
+    const underpoweredLampIds = [];
+    const underpoweredBellIds = [];
+    const activeNets = new Set();
     for (const e of edges) {
-      if (Math.abs(V.get(e.u) - V.get(e.v)) > 1e-9) {
+      const dv = Math.abs(V.get(e.u) - V.get(e.v));
+      if (dv > 1e-9) {
         activeNets.add(e.u);
         activeNets.add(e.v);
-        if (e.node.type === 'lamp') litLampIds.push(e.node.id);
-      if (e.node.type === 'bell') ringingBellIds.push(e.node.id);
+      }
+      // Лампа и звонок рассчитаны на напряжение батарейки. При последовательном включении
+      // напряжение делится, его не хватает — приборы не включаются.
+      if (e.node.type === 'lamp') {
+        if (dv >= OPERATING_VOLTAGE) litLampIds.push(e.node.id);
+        else if (dv > 1e-9) underpoweredLampIds.push(e.node.id);
+      } else if (e.node.type === 'bell') {
+        if (dv >= OPERATING_VOLTAGE) ringingBellIds.push(e.node.id);
+        else if (dv > 1e-9) underpoweredBellIds.push(e.node.id);
       }
     }
     const hotWireIds = state.wires
       .filter(w => activeNets.has(dsu.find(w.a)))
       .map(w => w.id);
 
-    return { short: false, litLampIds, ringingBellIds, hotWireIds, shortWireIds: [] };
+    return { short: false, litLampIds, ringingBellIds, underpoweredLampIds, underpoweredBellIds, hotWireIds, shortWireIds: [] };
   }
 
   // ---------- ПРОВЕРКА ЦЕПИ ----------
@@ -948,7 +1046,8 @@
     const bells = nodes.filter(n => n.type === 'bell');
 
     const result = (kind, message, extra = {}) => Object.assign({
-      kind, message, note: '', litLampIds: [], ringingBellIds: [], hotWireIds: [], shortWireIds: []
+      kind, message, note: '', litLampIds: [], ringingBellIds: [], underpoweredLampIds: [], underpoweredBellIds: [],
+      hotWireIds: [], shortWireIds: []
     }, extra);
 
     if (nodes.length === 0) {
@@ -992,13 +1091,19 @@
       }
       const silentLamps = lamps.length - litCount;
       const silentBells = bells.length - ringCount;
-      const note = (silentLamps > 0 || silentBells > 0)
-        ? 'Не все элементы на поле участвуют в работе цепи: проверьте, подключены ли они.'
-        : '';
+      const weakCount = actual.underpoweredLampIds.length + actual.underpoweredBellIds.length;
+      let note = '';
+      if (weakCount > 0) {
+        note = 'Часть приборов не работает из-за недостаточного напряжения: лампа и звонок включаются только при параллельном соединении.';
+      } else if (silentLamps > 0 || silentBells > 0) {
+        note = 'Не все элементы на поле участвуют в работе цепи: проверьте, подключены ли они.';
+      }
       return result('ok', message, {
         note,
         litLampIds: actual.litLampIds,
         ringingBellIds: actual.ringingBellIds,
+        underpoweredLampIds: actual.underpoweredLampIds,
+        underpoweredBellIds: actual.underpoweredBellIds,
         hotWireIds: actual.hotWireIds
       });
     }
@@ -1010,9 +1115,30 @@
       if (allClosed.litLampIds.length > 0 || allClosed.ringingBellIds.length > 0) {
         return result('info', 'Цепь собрана, но выключатель разомкнут. Нажмите «Переключить выключатель» — и цепь заработает!');
       }
+      if (allClosed.underpoweredLampIds.length > 0 || allClosed.underpoweredBellIds.length > 0) {
+        return result('info', 'Цепь собрана, но выключатель разомкнут. Нажмите «Переключить выключатель» и проверьте цепь ещё раз.');
+      }
       if (allClosed.short) {
         return result('no', 'Выключатель разомкнут. Если его замкнуть, ток пойдёт мимо нагрузки — получится короткое замыкание. Проверьте провода.');
       }
+    }
+
+    const weakLamps = actual.underpoweredLampIds.length;
+    const weakBells = actual.underpoweredBellIds.length;
+    if (weakLamps > 0 || weakBells > 0) {
+      if (weakLamps > 0 && weakBells > 0) {
+        return result('no',
+          'Лампа и звонок не работают: им не хватает напряжения. При последовательном соединении напряжение батарейки делится между приборами, и его не хватает каждому. Лампа и звонок работают только при параллельном соединении: подключите каждый прибор к обоим контактам батарейки.',
+          { hotWireIds: actual.hotWireIds, underpoweredLampIds: actual.underpoweredLampIds, underpoweredBellIds: actual.underpoweredBellIds });
+      }
+      if (weakLamps > 0) {
+        return result('no',
+          'Лампе не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится. Лампа работает только при параллельном соединении — подключите её к обоим контактам батарейки (через выключатель).',
+          { hotWireIds: actual.hotWireIds, underpoweredLampIds: actual.underpoweredLampIds });
+      }
+      return result('no',
+        'Звонку не хватает напряжения: при последовательном соединении с другим элементом напряжение батарейки делится. Звонок работает только при параллельном соединении — подключите его к обоим контактам батарейки (через выключатель).',
+        { hotWireIds: actual.hotWireIds, underpoweredBellIds: actual.underpoweredBellIds });
     }
 
     const counts = new Map();
@@ -1055,7 +1181,6 @@
     return result('no', 'Цепь не замкнута: от батарейки к нагрузке нет замкнутого пути. Проверьте провода.');
   }
 
-  // ---------- ОТОБРАЖЕНИЕ РЕЗУЛЬТАТА ----------
   // Классический дверной звонок «динь-дон»: два нисходящих тона с колокольчиковыми обертонами.
   // Звук синтезируется прямо в браузере — на телефоне он идёт из динамика, без интернета и файлов.
   const BELL_RING_MS = 1950;
