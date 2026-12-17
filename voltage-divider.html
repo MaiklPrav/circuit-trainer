@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивная лаборатория по физике: собери делитель напряжения из батарейки 9 В и до пяти резисторов, подключи мультиметр и проверь значения напряжения.">
+<meta name="theme-color" content="#0a222d">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjI0MzAiLz48cGF0aCBkPSJNMzUgNyAxNiAzNWgxM2wtMyAyMiAyMi0zMkgzNGwxLTE4WiIgZmlsbD0iI2ZiYmYyNCIvPjwvc3ZnPg==">
+<title>Делитель напряжения — мастер-класс</title>
+<style>
+
+  :root {
+    --bg: #050e14;
+    --panel: #0a1c25;
+    --line: rgba(125, 211, 252, .16);
+    --text: #e6f2f7;
+    --muted: #a8c1cf;
+    --accent: #22d3ee;
+    --accent-strong: #67e8f9;
+    --amber: #fbbf24;
+    --amber-strong: #f59e0b;
+    --green: #34d399;
+    --danger: #f87171;
+    --board: #06231d;
+    --wire: #d99a5b;
+    --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; font-size: 18px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% -5%, rgba(34, 211, 238, .14), transparent 34rem),
+      radial-gradient(circle at 100% 100%, rgba(251, 191, 36, .07), transparent 32rem),
+      linear-gradient(rgba(125, 211, 252, .03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 211, 252, .03) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  ::selection { background: #fbbf24; color: #1b1300; }
+  button { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ---------- ШАПКА ---------- */
+  header {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 20px 30px;
+    text-align: center;
+    color: #f1f9fd;
+    background:
+      radial-gradient(ellipse at 50% -40%, rgba(34, 211, 238, .26), transparent 65%),
+      linear-gradient(180deg, #06131b 0%, #0a222d 100%);
+    border-bottom: 1px solid rgba(34, 211, 238, .22);
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, .8) 20%, rgba(34, 211, 238, .9) 50%, rgba(251, 191, 36, .8) 80%, transparent);
+    opacity: .75;
+    pointer-events: none;
+  }
+  .header-traces {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .38;
+    pointer-events: none;
+  }
+  .kicker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 11px;
+    font-family: var(--mono);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: #67e8f9;
+  }
+  .kicker::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .15), 0 0 10px #34d399;
+  }
+  header h1 {
+    position: relative;
+    margin: 0 0 10px;
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(34, 211, 238, .18);
+  }
+  .bolt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.16em;
+    height: 1.16em;
+    margin-right: .16em;
+    padding: .16em;
+    vertical-align: -.19em;
+    border-radius: .24em;
+    background: linear-gradient(180deg, #fde68a, #f59e0b);
+    box-shadow: 0 0 24px rgba(251, 191, 36, .38), inset 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  .bolt svg { display: block; width: 100%; height: 100%; }
+  header p:not(.kicker) {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    color: #c1d7e2;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 600;
+  }
+
+  /* ---------- ПЕРЕХОД МЕЖДУ ЗАДАЧАМИ ---------- */
+  .task-nav { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; margin: 16px auto 0; }
+  .task-nav a, .task-nav span { display: inline-flex; align-items: center; justify-content: center; padding: 8px 15px; border: 1px solid rgba(125, 211, 252, .22); border-radius: 999px; background: rgba(6, 25, 34, .55); color: #a9c5d3; text-decoration: none; font-family: var(--mono); font-size: .8rem; font-weight: 700; letter-spacing: .01em; line-height: 1.3; text-align: center; transition: background-color .15s, border-color .15s, color .15s; }
+  .task-nav a:hover { border-color: rgba(34, 211, 238, .65); color: #f0f9fd; background: rgba(14, 52, 65, .8); }
+  .task-nav a:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  .task-nav [aria-current="page"] { border-color: rgba(251, 191, 36, .6); background: linear-gradient(180deg, rgba(251, 191, 36, .18), rgba(251, 191, 36, .07)); color: #fde68a; }
+
+  /* ---------- СЕТКА СТРАНИЦЫ ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 276px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 18px 28px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 12px 24px; }
+  }
+
+  /* ---------- ПАНЕЛИ ---------- */
+  .palette, .workspace {
+    position: relative;
+    background: linear-gradient(180deg, #0b1e28 0%, #081820 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .055);
+  }
+  .palette { padding: 16px 14px; }
+  .workspace { min-width: 0; padding: 16px; }
+  @media (max-width: 900px) {
+    .palette { padding: 15px 14px; }
+    .workspace { padding: 14px; }
+  }
+
+  /* ---------- ПАЛИТРА ---------- */
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #67e8f9;
+  }
+  .panel-title::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .13), 0 0 10px rgba(52, 211, 153, .85);
+  }
+  .palette-tip { margin: 0 0 12px; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
+  .palette-list { display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border: 1px solid rgba(148, 163, 184, .18);
+    border-radius: 11px;
+    background: #0e2530;
+    color: #eaf4f8;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .15s, border-color .15s, box-shadow .15s, opacity .15s;
+  }
+  .item:hover {
+    background: #13323e;
+    border-color: rgba(34, 211, 238, .6);
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, .16), 0 0 18px rgba(34, 211, 238, .1);
+  }
+  .item:active { cursor: grabbing; }
+  .item:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  .item.is-dragging { opacity: .45; }
+  .item-icon {
+    flex: 0 0 44px;
+    display: block;
+    width: 44px;
+    height: 30px;
+    padding: 1px 4px;
+    line-height: 0;
+    background: #eef5f8;
+    border: 1px solid #ffffff;
+    border-radius: 7px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+    pointer-events: none;
+  }
+  .item-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .item-name { pointer-events: none; }
+  .item-code {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 3px 6px;
+    border: 1px solid rgba(94, 234, 212, .3);
+    border-radius: 5px;
+    background: rgba(8, 145, 178, .1);
+    color: #82f0fb;
+    font-family: var(--mono);
+    font-size: .7rem;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: .05em;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .howto {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(125, 211, 252, .12);
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: #bfd3dd;
+  }
+  .howto strong {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: #e2f1f6;
+  }
+  .howto ol { margin: 0; padding-left: 18px; }
+  .howto li { margin: 4px 0; padding-left: 1px; }
+  .howto li::marker { color: #fbbf24; font-family: var(--mono); font-weight: 700; }
+  .howto-note {
+    margin: 9px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, .2);
+    font-size: .86rem;
+    font-weight: 600;
+    color: #a5bdca;
+  }
+
+  /* ---------- ПАНЕЛЬ УПРАВЛЕНИЯ ---------- */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, filter .15s, transform .05s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  .btn-primary {
+    background: linear-gradient(180deg, #fde047 0%, #fbbf24 55%, #f59e0b 100%);
+    border-color: #fde68a;
+    color: #211600;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .3);
+    box-shadow: 0 0 20px rgba(251, 191, 36, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 28px rgba(251, 191, 36, .36), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .btn-ghost { background: #102731; border-color: rgba(125, 211, 252, .2); color: #cfe0e8; }
+  .btn-ghost:hover { background: #153745; border-color: rgba(34, 211, 238, .55); color: #f0f9fd; }
+  .mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #8deaf7;
+    white-space: nowrap;
+  }
+  .mode::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 9px var(--accent);
+  }
+  @media (max-width: 1199px) {
+    .mode { flex-basis: 100%; margin-left: 0; white-space: normal; }
+  }
+
+  /* ---------- МОНТАЖНАЯ ПЛАТА (ПОЛЕ) ---------- */
+  #canvas {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: clamp(440px, 50vw, 500px);
+    touch-action: manipulation;
+    overflow: hidden;
+    border: 1px solid rgba(94, 234, 212, .26);
+    border-radius: 12px;
+    background-color: var(--board);
+    background-image: radial-gradient(circle, rgba(251, 191, 36, .3) 1.35px, transparent 1.5px);
+    background-size: 22px 22px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 0 46px rgba(0, 0, 0, .32);
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  #canvas::after {
+    content: "PCB · CIRCUIT LAB";
+    position: absolute;
+    right: 12px;
+    bottom: 9px;
+    z-index: 0;
+    font-family: var(--mono);
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    color: rgba(94, 234, 212, .45);
+    pointer-events: none;
+    user-select: none;
+  }
+  #canvas.drop-target {
+    border-color: #22d3ee;
+    background-color: #072b25;
+    box-shadow: inset 0 0 0 2px rgba(34, 211, 238, .28), inset 0 0 46px rgba(0, 0, 0, .32), 0 0 22px rgba(34, 211, 238, .18);
+  }
+  .canvas-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 24px;
+    text-align: center;
+    color: #93adbc;
+    font-size: 1.05rem;
+    font-weight: 600;
+    pointer-events: none;
+    user-select: none;
+  }
+  .canvas-placeholder strong { font-size: 1.25rem; font-weight: 700; color: #d3e6ee; }
+
+  svg#wires {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wire-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 18;
+    pointer-events: stroke;
+    cursor: pointer;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45));
+    transition: stroke .18s, stroke-width .18s;
+  }
+  .wire-group:hover .wire:not(.hot):not(.short) {
+    stroke: #67e8f9;
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, .45));
+  }
+  .wire.hot { stroke: #fbbf24; stroke-width: 4.5; filter: drop-shadow(0 0 6px rgba(251, 191, 36, .7)); }
+  .wire.short { stroke: #f87171; stroke-width: 4.5; stroke-dasharray: 8 6; animation: shortDash .6s linear infinite; filter: drop-shadow(0 0 5px rgba(248, 113, 113, .65)); }
+  @keyframes shortDash { to { stroke-dashoffset: -28; } }
+
+  /* ---------- ЭЛЕМЕНТЫ НА ПЛАТЕ ---------- */
+  .node {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(180deg, #ffffff 0%, #e8f0f4 100%);
+    border: 2px solid #b9cbd4;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .25), 0 8px 18px rgba(0, 0, 0, .42), inset 0 1px 0 #fff;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .node::before {
+    content: attr(data-code);
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    font-family: var(--mono);
+    font-size: .56rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    color: #6c8391;
+    pointer-events: none;
+  }
+  .node:hover { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, .22), 0 8px 18px rgba(0, 0, 0, .45); }
+  .node.dragging { cursor: grabbing; border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .25), 0 16px 30px rgba(0, 0, 0, .55); }
+  .node-icon { display: block; width: 52px; height: 34px; line-height: 0; pointer-events: none; }
+  .node-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .node-name { font-family: var(--mono); font-size: .77rem; font-weight: 800; line-height: 1.15; color: #0f2a36; white-space: nowrap; pointer-events: none; }
+
+  .node--switch.is-closed {
+    border-color: #34d399;
+    background: linear-gradient(180deg, #f0fdf4 0%, #d1fae5 100%);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .18), 0 8px 18px rgba(0, 0, 0, .42);
+  }
+  .node--switch.is-closed:hover { border-color: #6ee7b7; }
+
+  .lamp-rays { opacity: 0; transition: opacity .2s; }
+  .lamp-bulb { transition: fill .2s, stroke .2s; }
+  .node--lamp.lit {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%);
+    animation: lampGlow 1.5s ease-in-out infinite;
+  }
+  .node--lamp.lit .lamp-rays { opacity: 1; }
+  .node--lamp.lit .lamp-bulb { fill: #fde047; stroke: #d97706; filter: drop-shadow(0 0 5px rgba(250, 204, 21, .95)); }
+  @keyframes lampGlow {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(251, 191, 36, .25), 0 0 22px rgba(251, 191, 36, .5), 0 8px 18px rgba(0, 0, 0, .42); }
+    50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, .3), 0 0 42px rgba(251, 191, 36, .9), 0 8px 18px rgba(0, 0, 0, .42); }
+  }
+
+  /* Звонок: лучи расходятся в стороны, язычок вибрирует */
+  .bell-rays { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .item-icon .bell-rays { opacity: .42; }
+  .item-icon .bell-rays--far { opacity: .22; }
+  .node--bell.ringing {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%);
+    animation: bellGlow .42s ease-in-out infinite alternate;
+  }
+  .node--bell.ringing .node-icon { animation: bellVibrate .16s linear infinite; }
+  .node--bell.ringing .bell-rays { animation: bellRays .48s ease-out infinite; }
+  .node--bell.ringing .bell-rays--far { animation-delay: .24s; }
+  .node--bell.ringing .bell-body { fill: #fde047; stroke: #b45309; filter: drop-shadow(0 0 5px rgba(250, 204, 21, .95)); }
+  @keyframes bellGlow {
+    from { box-shadow: 0 0 0 3px rgba(251, 191, 36, .25), 0 0 18px rgba(251, 191, 36, .42), 0 8px 18px rgba(0, 0, 0, .42); }
+    to { box-shadow: 0 0 0 6px rgba(251, 191, 36, .3), 0 0 36px rgba(251, 191, 36, .8), 0 8px 18px rgba(0, 0, 0, .42); }
+  }
+  @keyframes bellVibrate {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-1.6px, .4px) rotate(-6deg); }
+    40% { transform: translate(1.4px, -.4px) rotate(5deg); }
+    60% { transform: translate(-1.4px, .4px) rotate(-5deg); }
+    80% { transform: translate(1.6px, -.4px) rotate(6deg); }
+  }
+  @keyframes bellRays {
+    0% { opacity: 0; transform: scale(.72); }
+    25% { opacity: 1; }
+    60% { opacity: .75; }
+    100% { opacity: 0; transform: scale(1.22); }
+  }
+
+  /* Золотистые контактные площадки */
+  .term {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    padding: 0;
+    border: 2px solid #fffdf4;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff7cc 0%, #f8c85a 38%, #b7791f 100%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .38), 0 0 10px rgba(247, 200, 90, .38);
+    cursor: crosshair;
+    transition: background .15s, box-shadow .15s, transform .12s;
+  }
+  .term--left { left: -16px; }
+  .term--right { right: -16px; }
+  .term::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+  .term:hover {
+    background: radial-gradient(circle at 35% 30%, #fffde7 0%, #fde047 40%, #d97706 100%);
+    transform: scale(1.16);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .38), 0 0 15px rgba(253, 224, 71, .7);
+  }
+  .term:focus-visible { outline: 3px solid rgba(34, 211, 238, .65); outline-offset: 2px; }
+  .term.active {
+    background: radial-gradient(circle at 35% 30%, #fecaca 0%, #f87171 40%, #dc2626 100%);
+    animation: termPulse 1.1s ease-in-out infinite;
+  }
+  @keyframes termPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(248, 113, 113, .25), 0 0 12px rgba(248, 113, 113, .55); }
+    50% { box-shadow: 0 0 0 8px rgba(248, 113, 113, .14), 0 0 20px rgba(248, 113, 113, .75); }
+  }
+
+  /* ---------- ОТВЕТЫ И ПОДСКАЗКИ ---------- */
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 1.03rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .feedback p { margin: 0; }
+  .feedback.ok { display: block; background: rgba(16, 185, 129, .13); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; box-shadow: inset 3px 0 0 #34d399; }
+  .feedback.no { display: block; background: rgba(239, 68, 68, .12); border-color: rgba(248, 113, 113, .55); color: #fecaca; box-shadow: inset 3px 0 0 #f87171; }
+  .feedback.info { display: block; background: rgba(14, 165, 233, .12); border-color: rgba(56, 189, 248, .5); color: #bae6fd; box-shadow: inset 3px 0 0 #38bdf8; }
+  .feedback .feedback-note { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .28); font-weight: 700; font-size: .95em; opacity: .97; }
+  /* ---------- QR-КОД ДЛЯ ПЕРЕХОДА НА ТРЕНАЖЁР ---------- */
+  .qr-panel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: calc(100% - 36px);
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    padding: 18px 22px;
+    background:
+      radial-gradient(circle at 10% 50%, rgba(34, 211, 238, .09), transparent 17rem),
+      linear-gradient(180deg, #0b1e28 0%, #081820 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .055);
+  }
+  .qr-link-wrap { flex: 0 0 auto; display: block; border-radius: 14px; color: inherit; text-decoration: none; }
+  .qr-link-wrap:focus-visible { outline: 3px solid rgba(34, 211, 238, .65); outline-offset: 4px; }
+  .qr-code {
+    display: block;
+    width: 188px;
+    height: 188px;
+    padding: 10px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 10px 24px rgba(0, 0, 0, .35), 0 0 26px rgba(34, 211, 238, .1);
+    transition: box-shadow .15s, transform .15s;
+  }
+  .qr-link-wrap:hover .qr-code { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(125, 234, 255, .55), 0 10px 24px rgba(0, 0, 0, .35), 0 0 32px rgba(34, 211, 238, .22); }
+  .qr-text { flex: 1; min-width: 0; }
+  .qr-label { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #67e8f9; }
+  .qr-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .13), 0 0 10px rgba(52, 211, 153, .85); }
+  .qr-title { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; color: #f1f9fd; text-wrap: balance; }
+  .qr-desc { max-width: 720px; margin: 0 0 10px; font-size: 1rem; font-weight: 600; line-height: 1.55; color: #b6cedb; }
+  .qr-url { display: inline-block; padding-bottom: 2px; font-family: var(--mono); font-size: .95rem; font-weight: 700; line-height: 1.35; color: #7deefc; text-decoration: none; border-bottom: 1px dashed rgba(125, 211, 252, .45); overflow-wrap: anywhere; }
+  .qr-url:hover, .qr-url:focus-visible { color: #ffffff; border-bottom-color: #7deefc; }
+  @media (max-width: 720px) {
+    .qr-panel { width: calc(100% - 24px); flex-direction: column; align-items: center; gap: 14px; padding: 18px 16px; text-align: center; }
+    .qr-code { width: 180px; height: 180px; padding: 8px; }
+    .qr-text { display: flex; flex-direction: column; align-items: center; }
+    .qr-label { justify-content: center; }
+    .qr-title { font-size: 1.4rem; }
+    .qr-desc { font-size: .97rem; }
+  }
+
+  .mobile-tip { display: none; }
+
+  @media (max-width: 900px) {
+    .palette-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .item { min-height: 48px; padding: 8px 10px; gap: 8px; font-size: 1rem; }
+    .item-icon { flex-basis: 40px; width: 40px; height: 28px; padding: 1px 3px; }
+    .item-code { display: none; }
+    .howto { display: none; }
+    .mobile-tip {
+      display: block;
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, .2);
+      font-size: .94rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #bad0db;
+    }
+  }
+  @media (max-width: 420px) {
+    .palette-list { grid-template-columns: 1fr; }
+  }
+
+  @media (pointer: coarse) {
+    .term { width: 36px; height: 36px; margin-top: -18px; }
+    .term--left { left: -18px; }
+    .term--right { right: -18px; }
+    .term::before { inset: -4px; }
+    .btn { min-height: 48px; }
+    .item { min-height: 48px; }
+    button, .item, .wire-hit { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 26px 14px 24px; }
+    .kicker { letter-spacing: .13em; font-size: .73rem; }
+    .toolbar { gap: 10px; }
+    .btn { min-height: 50px; padding: 11px 14px; font-size: 1rem; }
+    #btnCheck { flex: 1 1 auto; }
+    #btnClear { flex: 0 0 auto; order: 2; }
+    #btnSwitch { flex: 1 1 100%; order: 3; }
+    .mode { flex-basis: 100%; margin-left: 0; order: 4; }
+  }
+
+  @media (max-width: 359px) {
+    /* На очень узких телефонах всех пяти элементов в один столбец: даём плате больше высоты. */
+    #canvas { height: 620px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+
+
+  /* ============================================================
+     ЗАДАЧА 2. ДЕЛИТЕЛЬ НАПРЯЖЕНИЯ
+     ============================================================ */
+  #canvas { height: clamp(480px, 52vw, 540px); }
+  @media (max-width: 333px) { #canvas { height: 760px; } }
+
+  /* На телефоне в палитре всего два элемента — оставляем один столбец и показываем номиналы. */
+  @media (max-width: 900px) {
+    .palette-list { grid-template-columns: 1fr; }
+    .palette-list .item-code { display: inline-block; }
+  }
+
+  .resistor-counter {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 12px 0 0; padding: 8px 11px;
+    border: 1px dashed rgba(148, 163, 184, .28); border-radius: 9px;
+    background: rgba(8, 27, 36, .45);
+    font-size: .9rem; font-weight: 700; color: #b9d3df;
+  }
+  .resistor-counter strong { font-family: var(--mono); font-weight: 800; color: #fde68a; white-space: nowrap; }
+  .resistor-counter.is-full { border-color: rgba(251, 191, 36, .5); background: rgba(251, 191, 36, .07); }
+  .item.is-limit { opacity: .68; }
+
+  /* ---------- МУЛЬТИМЕТР ---------- */
+  .meter-panel {
+    display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 14px;
+    margin-bottom: 14px; padding: 12px;
+    background: linear-gradient(180deg, #0b202a 0%, #07171f 100%);
+    border: 1px solid rgba(125, 211, 252, .16); border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .multimeter {
+    padding: 10px 12px 9px;
+    background: linear-gradient(180deg, #12313c 0%, #0b232d 100%);
+    border: 1px solid rgba(125, 211, 252, .28); border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .meter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #7fdfee; text-transform: uppercase; }
+  .meter-mode { padding: 2px 6px; border: 1px solid rgba(94, 234, 212, .35); border-radius: 5px; background: rgba(8, 145, 178, .15); color: #a5f3fc; letter-spacing: .06em; }
+  .meter-screen { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-height: 54px; padding: 6px 10px 7px; border: 1px solid rgba(94, 234, 212, .3); border-radius: 8px; background: #041611; box-shadow: inset 0 0 16px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .03); color: #bef264; font-family: var(--mono); overflow: hidden; }
+  .meter-value { font-size: 2.15rem; font-weight: 800; line-height: 1.1; letter-spacing: .01em; font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(190, 242, 100, .45); white-space: nowrap; }
+  .meter-screen.error .meter-value { color: #fca5a5; font-size: 1.9rem; text-shadow: 0 0 12px rgba(248, 113, 113, .4); }
+  .meter-unit { font-size: 1.05rem; font-weight: 800; color: #a3e635; }
+  .meter-hint { margin: 7px 2px 0; min-height: 2.8em; font-size: .8rem; font-weight: 600; line-height: 1.42; color: #9eb8c7; }
+  .probe-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; min-width: 0; }
+  .probe-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .probe-btn { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 56px; padding: 8px 11px; border: 1px solid rgba(148, 163, 184, .22); border-radius: 10px; background: #0d2530; color: #e8f3f7; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+  .probe-btn:hover { border-color: rgba(34, 211, 238, .55); background: #12323e; }
+  .probe-btn:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  .probe-btn.armed { border-color: #fbbf24; background: #1c3034; box-shadow: 0 0 0 3px rgba(251, 191, 36, .17), 0 0 20px rgba(251, 191, 36, .14); }
+  .probe-btn.has-probe { border-color: rgba(94, 234, 212, .45); }
+  .probe-dot { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85); }
+  .probe-red .probe-dot { background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, .55); }
+  .probe-black .probe-dot { background: #111827; box-shadow: 0 0 0 2px #cbd5e1, 0 0 9px rgba(226, 232, 240, .3); }
+  .probe-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .probe-name { font-size: .9rem; line-height: 1.2; font-weight: 800; color: #eaf4f9; }
+  .probe-target { font-family: var(--mono); font-size: .7rem; line-height: 1.35; font-weight: 700; color: #89a6b5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .probe-btn.has-probe .probe-target { color: #86efac; }
+  .probe-btn.armed .probe-target { color: #fde68a; }
+  .probe-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .probe-help { margin: 0; font-size: .8rem; line-height: 1.45; font-weight: 600; color: #91adbb; }
+  .meter-clear { flex: 0 0 auto; min-height: 36px; padding: 6px 11px; border: 1px solid rgba(148, 163, 184, .28); border-radius: 8px; background: #102731; color: #cfe0e8; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+  .meter-clear:hover { background: #153745; border-color: rgba(34, 211, 238, .55); color: #fff; }
+  .meter-clear:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  @media (pointer: coarse) { .meter-clear { min-height: 44px; } }
+
+  /* Куда подключён щуп — подсвечиваем контакт на плате. */
+  .term.probe-red { box-shadow: 0 0 0 3px #ef4444, 0 0 0 6px rgba(239, 68, 68, .28), 0 0 16px rgba(239, 68, 68, .7); }
+  .term.probe-black { box-shadow: 0 0 0 3px #0b1220, 0 0 0 5px #e2e8f0, 0 0 14px rgba(226, 232, 240, .4); }
+  .term.probe-red.probe-black { box-shadow: 0 0 0 3px #ef4444, 0 0 0 6px #0b1220, 0 0 0 8px #e2e8f0; }
+
+  @media (max-width: 720px) {
+    .meter-panel { grid-template-columns: 1fr; gap: 10px; padding: 11px; }
+    .probe-buttons { gap: 8px; }
+    .probe-btn { padding: 8px 9px; gap: 8px; }
+    .meter-hint { min-height: 2.8em; }
+  }
+
+  /* ---------- РЕЗУЛЬТАТ: НАПРЯЖЕНИЯ НА РЕЗИСТОРАХ ---------- */
+  .result-panel { margin-top: 12px; padding: 13px 15px; border: 1px solid rgba(34, 211, 238, .32); border-radius: 12px; background: rgba(8, 47, 55, .55); }
+  .result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+  .result-badge { padding: 3px 8px; border: 1px solid rgba(94, 234, 212, .38); border-radius: 5px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .1em; color: #99f6e4; }
+  .result-title { margin: 0; font-size: 1rem; font-weight: 800; color: #e6f9ff; }
+  .result-equivalent { margin-left: auto; font-family: var(--mono); font-size: .78rem; font-weight: 700; color: #9ed9e8; }
+  .voltage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
+  .voltage-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px; border: 1px solid rgba(94, 234, 212, .28); border-radius: 9px; background: rgba(4, 25, 30, .6); }
+  .voltage-item .v-name { font-family: var(--mono); font-size: .85rem; font-weight: 800; color: #7deefc; }
+  .voltage-item .v-val { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; color: #fef08a; white-space: nowrap; }
+  .result-formula { margin: 10px 0 0; font-size: .86rem; font-weight: 600; line-height: 1.5; color: #a9c8d5; }
+
+  .task-footer { padding: 0 18px 30px; text-align: center; }
+  .task-footer a { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border: 1px solid rgba(125, 211, 252, .22); border-radius: 999px; background: rgba(6, 25, 34, .55); color: #a9c5d3; text-decoration: none; font-family: var(--mono); font-size: .8rem; font-weight: 700; line-height: 1.3; transition: background-color .15s, border-color .15s, color .15s; }
+  .task-footer a:hover { border-color: rgba(34, 211, 238, .65); color: #f0f9fd; background: rgba(14, 52, 65, .8); }
+  .task-footer a:focus-visible { outline: 3px solid rgba(34, 211, 238, .55); outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .task-footer { padding: 0 12px 24px; }
+    #btnClear { flex: 1 1 auto; }
+    .result-equivalent { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+<svg class="header-traces" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20 44H94l22 22h98"/><circle cx="214" cy="66" r="4" fill="#0b2430"/>
+      <path d="M-20 62H68l30 30h48"/><circle cx="146" cy="92" r="3" fill="#0b2430"/>
+      <path d="M28 180v-54h46"/><circle cx="76" cy="126" r="3" fill="#0b2430"/>
+      <path d="M116 180v-30l22-22h28"/><circle cx="166" cy="128" r="4" fill="#0b2430"/>
+      <path d="M-10 116h36l18 18v24"/><circle cx="44" cy="160" r="3" fill="#0b2430"/>
+      <path d="M1460 44h-120l-24 24h-96"/><circle cx="1220" cy="68" r="4" fill="#0b2430"/>
+      <path d="M1460 94h-68l-20-20h-46"/><circle cx="1326" cy="74" r="3" fill="#0b2430"/>
+      <path d="M1460 126h-70l-24-24h-68"/><circle cx="1296" cy="102" r="4" fill="#0b2430"/>
+      <path d="M1424 180v-40h-74"/><circle cx="1350" cy="140" r="3" fill="#0b2430"/>
+      <path d="M1316 180v-22l-20-20h-42"/><circle cx="1254" cy="138" r="4" fill="#0b2430"/>
+    </g>
+    <g fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1460 70h-82l-20-18h-84"/><circle cx="1274" cy="52" r="3" fill="#0b2430"/>
+      <path d="M-20 148h62l18-18h38"/><circle cx="98" cy="130" r="3" fill="#0b2430"/>
+    </g>
+  </svg>
+  <p class="kicker">Лаборатория электроники · Задача 2</p>
+  <h1><span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.2 1.5 4.6 13.1h5.8l-1.1 9.4 8.9-12.1h-5.8l.8-8.9Z" fill="#211600"/></svg></span> Делитель напряжения</h1>
+  <p>Собери цепь из батарейки 9 В и резисторов, подключи мультиметр и проверь, как делится напряжение</p>
+  <nav class="task-nav" aria-label="Задачи">
+    <a href="index.html">← Задача 1 · Электрическая цепь</a>
+    <span aria-current="page">Задача 2 · Делитель напряжения</span>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <aside class="palette" aria-label="Элементы делителя напряжения">
+    <h2 class="panel-title">Элементы</h2>
+    <p class="palette-tip">Перетащите на поле или нажмите, чтобы добавить</p>
+    <div class="palette-list" id="paletteList"></div>
+    <p class="resistor-counter" id="resistorCounter"><span>Резисторов на плате:</span><strong id="resistorCount">0 / 5</strong></p>
+
+    <div class="howto">
+      <strong>Ход работы</strong>
+      <ol>
+        <li>Добавьте батарейку 9 В и от 2 до 5 резисторов по 1 кОм.</li>
+        <li>Соедините элементы проводами в одну цепь.</li>
+        <li>Нажмите «Проверить делитель» — узнаете напряжение на каждом резисторе.</li>
+        <li>Подключите щупы мультиметра: нажмите на кнопку щупа, затем на контакт на плате.</li>
+      </ol>
+      <p class="howto-note">Двойной клик по элементу или проводу удаляет его.<br>Кнопка «Очистить» убирает всё с поля и снимает щупы.</p>
+    </div>
+    <p class="mobile-tip">Нажмите на элемент в палитре — он появится на плате. Соедините золотистые контакты проводом. Для мультиметра нажмите «Красный щуп» или «Чёрный щуп», затем на нужный контакт. Двойное нажатие удаляет элемент или провод.</p>
+  </aside>
+
+  <section class="workspace" aria-label="Поле для сборки делителя напряжения">
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btnCheck">Проверить делитель</button>
+      <button type="button" class="btn btn-ghost" id="btnClear">Очистить</button>
+      <span class="mode" id="modeLabel" aria-live="polite">Режим: сборка цепи</span>
+    </div>
+
+    <section class="meter-panel" aria-label="Мультиметр">
+      <div class="multimeter">
+        <div class="meter-head"><span>Мультиметр</span><span class="meter-mode">DC V</span></div>
+        <div class="meter-screen" id="meterScreen" role="status" aria-live="polite"><span class="meter-value" id="meterValue">--.--</span><span class="meter-unit" id="meterUnit">В</span></div>
+        <p class="meter-hint" id="meterHint">Подключите два щупа к контактам на плате.</p>
+      </div>
+      <div class="probe-panel">
+        <div class="probe-buttons">
+          <button type="button" class="probe-btn probe-red" id="probeRedBtn" aria-pressed="false">
+            <span class="probe-dot" aria-hidden="true"></span>
+            <span class="probe-copy"><span class="probe-name">Красный щуп</span><span class="probe-target" id="probeRedTarget">не подключён</span></span>
+          </button>
+          <button type="button" class="probe-btn probe-black" id="probeBlackBtn" aria-pressed="false">
+            <span class="probe-dot" aria-hidden="true"></span>
+            <span class="probe-copy"><span class="probe-name">Чёрный щуп</span><span class="probe-target" id="probeBlackTarget">не подключён</span></span>
+          </button>
+        </div>
+        <div class="probe-foot">
+          <p class="probe-help">Нажмите щуп, затем контакт на плате.</p>
+          <button type="button" class="meter-clear" id="probeClearBtn">Снять щупы</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="canvas" aria-label="Поле для сборки делителя напряжения">
+      <div class="canvas-placeholder" id="canvasPlaceholder" aria-hidden="true">
+        <strong>Плата пока пустая</strong>
+        <span>Добавьте батарейку 9 В и резисторы из палитры</span>
+      </div>
+      <svg id="wires" aria-hidden="true"></svg>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="result-panel" id="resultPanel" hidden>
+      <div class="result-head">
+        <span class="result-badge">РАСЧЁТ</span>
+        <h2 class="result-title" id="resultTitle">Напряжение на резисторах</h2>
+        <span class="result-equivalent" id="resultEquivalent"></span>
+      </div>
+      <div class="voltage-grid" id="voltageGrid"></div>
+      <p class="result-formula" id="resultFormula"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="task-footer">
+  <a href="index.html">← Вернуться к задаче 1 · Собери электрическую цепь</a>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const NODE_W = 100;
+  const NODE_H = 100;
+  const EDGE_PAD = 20;
+  const GAP_X = 38;
+  const GAP_Y = 20;
+  const SLOT_COUNT = 6;
+  const MAX_RESISTORS = 5;
+  const SUPPLY_VOLTAGE = 9;
+
+  const canvas = document.getElementById('canvas');
+  const wiresSvg = document.getElementById('wires');
+  const feedback = document.getElementById('feedback');
+  const modeLabel = document.getElementById('modeLabel');
+  const placeholder = document.getElementById('canvasPlaceholder');
+  const paletteList = document.getElementById('paletteList');
+  const resistorCounter = document.getElementById('resistorCounter');
+  const resistorCountEl = document.getElementById('resistorCount');
+  const meterScreen = document.getElementById('meterScreen');
+  const meterValue = document.getElementById('meterValue');
+  const meterUnit = document.getElementById('meterUnit');
+  const meterHint = document.getElementById('meterHint');
+  const probeRedBtn = document.getElementById('probeRedBtn');
+  const probeBlackBtn = document.getElementById('probeBlackBtn');
+  const probeRedTarget = document.getElementById('probeRedTarget');
+  const probeBlackTarget = document.getElementById('probeBlackTarget');
+  const probeClearBtn = document.getElementById('probeClearBtn');
+  const resultPanel = document.getElementById('resultPanel');
+  const resultEquivalent = document.getElementById('resultEquivalent');
+  const voltageGrid = document.getElementById('voltageGrid');
+  const resultFormula = document.getElementById('resultFormula');
+
+  const ICONS = {
+    battery: `<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+      <rect x="5" y="5" width="33" height="22" rx="5" fill="#fff7ed" stroke="#334155" stroke-width="2.5"/>
+      <rect x="38" y="12" width="5" height="8" rx="2" fill="#334155"/>
+      <path d="M16 10.5v11M10.5 16h11" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M27.5 16h6.5" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`,
+    resistor: `<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+      <path d="M3 16h6l3.2-7.5 6.1 15 6.1-15 6.1 15 6.1-15 3.2 7.5H45" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  const TYPES = {
+    battery: { label: '9 В', name: 'Батарейка 9 В', short: 'Батарейка', code: 'BT', tag: '9 В', icon: ICONS.battery },
+    resistor: { label: '1 кОм', name: 'Резистор 1 кОм', short: 'Резистор', code: 'R', tag: '1 кОм', icon: ICONS.resistor }
+  };
+
+  const state = {
+    nodes: [],
+    wires: [],
+    nextNodeId: 1,
+    nextWireId: 1,
+    selected: null,
+    probes: { red: null, black: null },
+    armedProbe: null
+  };
+
+  let drag = null;
+  let lastMovedDragEnd = 0;
+  let suppressPaletteClick = false;
+
+  const keyOf = (nodeId, terminal) => nodeId + ':' + terminal;
+
+  // ---------- ПОИСК ВЗАИМОСВЯЗЕЙ (DSU) ----------
+  class DSU {
+    constructor() { this.parent = new Map(); }
+    add(x) { if (!this.parent.has(x)) this.parent.set(x, x); }
+    find(x) {
+      let root = x;
+      while (this.parent.get(root) !== root) root = this.parent.get(root);
+      while (this.parent.get(x) !== root) {
+        const next = this.parent.get(x);
+        this.parent.set(x, root);
+        x = next;
+      }
+      return root;
+    }
+    union(a, b) {
+      a = this.find(a);
+      b = this.find(b);
+      if (a !== b) this.parent.set(b, a);
+    }
+  }
+
+  // ---------- РЕШЕНИЕ ЛИНЕЙНОЙ СИСТЕМЫ (метод Гаусса) ----------
+  function solveLinear(A, b) {
+    const n = b.length;
+    for (let col = 0; col < n; col++) {
+      let pivot = col;
+      for (let r = col + 1; r < n; r++) {
+        if (Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
+      }
+      if (Math.abs(A[pivot][col]) < 1e-12) continue;
+      if (pivot !== col) {
+        const row = A[pivot]; A[pivot] = A[col]; A[col] = row;
+        const rhs = b[pivot]; b[pivot] = b[col]; b[col] = rhs;
+      }
+      const pv = A[col][col];
+      for (let r = 0; r < n; r++) {
+        if (r === col) continue;
+        const f = A[r][col] / pv;
+        if (Math.abs(f) < 1e-15) continue;
+        for (let c = col; c < n; c++) A[r][c] -= f * A[col][c];
+        b[r] -= f * b[col];
+      }
+    }
+    const x = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      if (Math.abs(A[i][i]) > 1e-12) x[i] = b[i] / A[i][i];
+    }
+    return x;
+  }
+
+  // ---------- ЭЛЕКТРИЧЕСКАЯ МОДЕЛЬ ДЕЛИТЕЛЯ ----------
+  // Резисторы одинаковые (1 кОм). Провода считаем идеальными. Потенциал левого контакта
+  // батарейки равен 1 (нормированно), правого — 0; при выводе показаний умножаем на 9 В.
+  function solveNetwork() {
+    const dsu = new DSU();
+    for (const n of state.nodes) {
+      dsu.add(keyOf(n.id, 0));
+      dsu.add(keyOf(n.id, 1));
+    }
+    for (const w of state.wires) dsu.union(w.a, w.b);
+
+    const base = { dsu, hasBattery: false, short: false, S: null, T: null, edges: [], potentials: new Map(), compS: new Set() };
+    const battery = state.nodes.find(n => n.type === 'battery');
+    if (!battery) return base;
+
+    const S = dsu.find(keyOf(battery.id, 0));
+    const T = dsu.find(keyOf(battery.id, 1));
+    base.hasBattery = true;
+    base.S = S;
+    base.T = T;
+    if (S === T) { base.short = true; return base; }
+
+    const edges = [];
+    for (const n of state.nodes) {
+      if (n.type !== 'resistor') continue;
+      const u = dsu.find(keyOf(n.id, 0));
+      const v = dsu.find(keyOf(n.id, 1));
+      edges.push({ node: n, u, v });
+    }
+    base.edges = edges;
+
+    const adjacency = new Map();
+    for (const e of edges) {
+      if (e.u === e.v) continue;
+      if (!adjacency.has(e.u)) adjacency.set(e.u, []);
+      if (!adjacency.has(e.v)) adjacency.set(e.v, []);
+      adjacency.get(e.u).push(e.v);
+      adjacency.get(e.v).push(e.u);
+    }
+
+    const compS = new Set([S]);
+    const stack = [S];
+    while (stack.length) {
+      const u = stack.pop();
+      for (const v of adjacency.get(u) || []) {
+        if (!compS.has(v)) { compS.add(v); stack.push(v); }
+      }
+    }
+    base.compS = compS;
+
+    const V = new Map();
+    if (compS.has(T)) {
+      const unknown = [...compS].filter(net => net !== S && net !== T);
+      const index = new Map(unknown.map((net, i) => [net, i]));
+      const k = unknown.length;
+      const A = Array.from({ length: k }, () => new Float64Array(k));
+      const b = new Float64Array(k);
+      const G = 1;
+      for (const e of edges) {
+        if (e.u === e.v) continue;
+        if (!compS.has(e.u) || !compS.has(e.v)) continue;
+        const iu = index.get(e.u);
+        const iv = index.get(e.v);
+        if (iu !== undefined) {
+          A[iu][iu] += G;
+          if (iv !== undefined) A[iu][iv] -= G;
+          else if (e.v === S) b[iu] += G;
+        }
+        if (iv !== undefined) {
+          A[iv][iv] += G;
+          if (iu !== undefined) A[iv][iu] -= G;
+          else if (e.u === S) b[iv] += G;
+        }
+      }
+      const x = solveLinear(A, b);
+      V.set(S, 1);
+      V.set(T, 0);
+      unknown.forEach((net, i) => V.set(net, x[i]));
+    } else {
+      // Цепь разомкнута: тока нет, все узлы со стороны каждого полюса имеют его потенциал.
+      for (const net of compS) V.set(net, 1);
+      const compT = new Set([T]);
+      const st = [T];
+      while (st.length) {
+        const u = st.pop();
+        for (const v of adjacency.get(u) || []) {
+          if (!compT.has(v)) { compT.add(v); st.push(v); }
+        }
+      }
+      for (const net of compT) V.set(net, 0);
+    }
+    base.potentials = V;
+    return base;
+  }
+
+  // Проверяем, что все резисторы образуют одну простую последовательную цепочку между полюсами батарейки.
+  function checkDividerTopology(sol) {
+    const resistors = state.nodes.filter(n => n.type === 'resistor');
+    const fail = (reason, extra) => Object.assign({ ok: false, reason }, extra || {});
+    if (!sol.hasBattery) return fail('no-battery');
+    if (sol.short) return fail('short');
+    if (resistors.length === 0) return fail('no-resistors');
+    if (resistors.length < 2) return fail('one-resistor');
+
+    const shorted = resistors.find(r => sol.dsu.find(keyOf(r.id, 0)) === sol.dsu.find(keyOf(r.id, 1)));
+    if (shorted) return fail('shorted-resistor', { node: shorted });
+    if (!sol.compS.has(sol.T)) return fail('open');
+
+    const outside = resistors.find(r =>
+      !sol.compS.has(sol.dsu.find(keyOf(r.id, 0))) || !sol.compS.has(sol.dsu.find(keyOf(r.id, 1))));
+    if (outside) return fail('not-all-connected', { node: outside });
+
+    const degree = new Map();
+    for (const e of sol.edges) {
+      if (e.u === e.v) continue;
+      degree.set(e.u, (degree.get(e.u) || 0) + 1);
+      degree.set(e.v, (degree.get(e.v) || 0) + 1);
+    }
+    if ((degree.get(sol.S) || 0) !== 1 || (degree.get(sol.T) || 0) !== 1) return fail('branched');
+    for (const [net, count] of degree) {
+      if (net !== sol.S && net !== sol.T && count !== 2) return fail('branched');
+    }
+
+    const n = resistors.length;
+    const each = SUPPLY_VOLTAGE / n;
+    const ordered = resistors.slice().sort((a, b) => Number(a.code.slice(1)) - Number(b.code.slice(1)));
+    return {
+      ok: true, n, each, totalResistanceKOhm: n, currentMA: each,
+      values: ordered.map(r => ({ code: r.code, voltage: each }))
+    };
+  }
+
+  function pluralResistors(n) {
+    const mod10 = n % 10, mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'резистор';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'резистора';
+    return 'резисторов';
+  }
+
+  const fmt = (value) => value.toFixed(2).replace('.', ',');
+
+  function evaluateDivider() {
+    const resistors = state.nodes.filter(n => n.type === 'resistor');
+    const battery = state.nodes.find(n => n.type === 'battery');
+    const mk = (kind, message, note, extra) => Object.assign({ kind, message, note: note || '' }, extra || {});
+
+    if (!battery) return mk('no', 'Сначала добавьте батарейку 9 В — без неё делителю неоткуда взяться.');
+    if (resistors.length === 0) return mk('no', 'Добавьте резисторы: для делителя напряжения нужно от 2 до 5 резисторов по 1 кОм.');
+    const sol = solveNetwork();
+    if (sol.short) return mk('no', 'Короткое замыкание! Провода соединили контакты батарейки напрямую. Уберите лишний провод.');
+    if (resistors.length === 1) return mk('no', 'Один резистор — ещё не делитель. Добавьте второй резистор и соедините оба последовательно с батарейкой.');
+    const topo = checkDividerTopology(sol);
+
+    if (topo.ok) {
+      return mk('ok',
+        '✅ Делитель собран! ' + topo.n + ' ' + pluralResistors(topo.n) + ' по 1 кОм соединены последовательно. На каждом резисторе — ' + fmt(topo.each) + ' В. Проверьте мультиметром!',
+        'Подсказка для измерения: нажмите на «Красный щуп» и на «Чёрный щуп», затем коснитесь ими двух контактов одного резистора.',
+        { topo });
+    }
+
+    if (topo.reason === 'shorted-resistor') {
+      return mk('no', 'Резистор ' + topo.node.code + ' замкнут проводом: его контакты соединены между собой. Уберите лишний провод — через резистор должен идти ток.');
+    }
+    if (topo.reason === 'not-all-connected') {
+      return mk('no', 'Не все резисторы включены в цепь: ' + topo.node.code + ' остался в стороне. Соедините все резисторы в одну последовательную цепь.');
+    }
+    if (topo.reason === 'branched') {
+      return mk('no', 'Это не делитель: в цепи есть разветвление или параллельное соединение резисторов. Для делителя напряжения нужна одна последовательная цепочка из резисторов.',
+        'Соедините резисторы по очереди: батарейка → R1 → R2 → … → батарейка.');
+    }
+    if (topo.reason === 'open') {
+      const counts = new Map();
+      for (const w of state.wires) {
+        counts.set(w.a, (counts.get(w.a) || 0) + 1);
+        counts.set(w.b, (counts.get(w.b) || 0) + 1);
+      }
+      const cnt = (node, t) => counts.get(keyOf(node.id, t)) || 0;
+      if (cnt(battery, 0) + cnt(battery, 1) === 0) {
+        return mk('no', 'Батарейка пока ни к чему не подключена. Соедините её с цепочкой резисторов.');
+      }
+      if (cnt(battery, 0) === 0 || cnt(battery, 1) === 0) {
+        return mk('no', 'Батарейка подключена не полностью: один её контакт свободен. Нужен провод от каждого контакта.');
+      }
+      for (const r of resistors) {
+        const c0 = cnt(r, 0), c1 = cnt(r, 1);
+        if (c0 + c1 === 0) return mk('no', 'Резистор ' + r.code + ' пока не подключён к цепи. Соедините оба его контакта проводами.');
+        if (c0 === 0 || c1 === 0) return mk('no', 'У резистора ' + r.code + ' свободен один контакт. Подключите к нему провод — и цепь замкнётся.');
+      }
+      return mk('no', 'Цепь разомкнута. Соедините батарейку и все резисторы в одну последовательную цепь.');
+    }
+    return mk('no', 'Проверьте соединения: соберите последовательную цепь из батарейки и резисторов.');
+  }
+
+  // ---------- СООБЩЕНИЯ И РЕЗУЛЬТАТ РАСЧЁТА ----------
+  function hideFeedback() {
+    feedback.className = 'feedback';
+    feedback.replaceChildren();
+  }
+
+  function showFeedback(kind, message, note) {
+    feedback.className = 'feedback ' + kind;
+    feedback.replaceChildren();
+    const text = document.createElement('p');
+    text.textContent = message;
+    feedback.appendChild(text);
+    if (note) {
+      const extra = document.createElement('p');
+      extra.className = 'feedback-note';
+      extra.textContent = note;
+      feedback.appendChild(extra);
+    }
+  }
+
+  function hideResult() {
+    resultPanel.hidden = true;
+    voltageGrid.replaceChildren();
+    resultFormula.textContent = '';
+    resultEquivalent.textContent = '';
+  }
+
+  function renderResult(answer) {
+    if (!answer.topo) { hideResult(); return; }
+    const topo = answer.topo;
+    voltageGrid.replaceChildren();
+    for (const item of topo.values) {
+      const card = document.createElement('div');
+      card.className = 'voltage-item';
+      const name = document.createElement('span');
+      name.className = 'v-name';
+      name.textContent = item.code;
+      const val = document.createElement('span');
+      val.className = 'v-val';
+      val.textContent = fmt(item.voltage) + ' В';
+      card.append(name, val);
+      voltageGrid.appendChild(card);
+    }
+    resultEquivalent.textContent = 'Rобщ = ' + topo.totalResistanceKOhm + ' кОм · I = ' + fmt(topo.currentMA) + ' мА';
+    const pieces = topo.values.map(v => fmt(v.voltage)).join(' + ');
+    resultFormula.textContent = 'U = 9 В ÷ ' + topo.n + ' = ' + fmt(topo.each) + ' В на каждом резисторе. Сумма: ' + pieces + ' = 9,00 В.';
+    resultPanel.hidden = false;
+  }
+
+  function revealOutcomeIfNeeded(target) {
+    const rect = target.getBoundingClientRect();
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if (rect.top < 0 || rect.bottom > viewportHeight) {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
+    }
+  }
+
+  function invalidateOutcome() {
+    hideFeedback();
+    hideResult();
+  }
+
+  function checkDivider() {
+    hideFeedback();
+    hideResult();
+    const answer = evaluateDivider();
+    showFeedback(answer.kind, answer.message, answer.note);
+    if (answer.topo) {
+      renderResult(answer);
+      revealOutcomeIfNeeded(resultPanel);
+    } else {
+      revealOutcomeIfNeeded(feedback);
+    }
+    updateMeter();
+  }
+
+  // ---------- МУЛЬТИМЕТР ----------
+  function terminalLabel(key) {
+    if (!key) return '';
+    const [idStr, tStr] = key.split(':');
+    const node = state.nodes.find(n => n.id === Number(idStr));
+    if (!node) return '';
+    return node.code + ' · ' + (Number(tStr) === 0 ? 'левый' : 'правый');
+  }
+
+  function updateMeter() {
+    for (const color of ['red', 'black']) {
+      const btn = color === 'red' ? probeRedBtn : probeBlackBtn;
+      const target = color === 'red' ? probeRedTarget : probeBlackTarget;
+      const key = state.probes[color];
+      const armed = state.armedProbe === color;
+      btn.classList.toggle('armed', armed);
+      btn.classList.toggle('has-probe', !!key);
+      btn.setAttribute('aria-pressed', armed ? 'true' : 'false');
+      if (armed) target.textContent = 'нажмите на контакт…';
+      else if (key) target.textContent = terminalLabel(key);
+      else target.textContent = 'не подключён';
+    }
+
+    for (const n of state.nodes) {
+      for (const el of n.termEls) el.classList.remove('probe-red', 'probe-black');
+    }
+    for (const color of ['red', 'black']) {
+      const key = state.probes[color];
+      if (!key) continue;
+      const [idStr, tStr] = key.split(':');
+      const node = state.nodes.find(n => n.id === Number(idStr));
+      if (node) node.termEls[Number(tStr)].classList.add('probe-' + color);
+    }
+
+    const armedWord = state.armedProbe === 'red' ? 'красный' : state.armedProbe === 'black' ? 'чёрный' : '';
+    if (state.armedProbe) {
+      meterHint.textContent = 'Куда подключить ' + armedWord + ' щуп? Нажмите на контакт на плате.';
+      return;
+    }
+
+    const redKey = state.probes.red;
+    const blackKey = state.probes.black;
+    const show = (valueText, hint, isError) => {
+      meterValue.textContent = valueText;
+      meterScreen.classList.toggle('error', !!isError);
+      meterUnit.hidden = !!isError;
+      meterHint.textContent = hint;
+    };
+
+    if (!redKey || !blackKey) {
+      show('--.--', 'Подключите два щупа к контактам на плате.', false);
+      return;
+    }
+
+    const sol = solveNetwork();
+    if (!sol.hasBattery) { show('--.--', 'Нужна батарейка 9 В — добавьте её на плату.', false); return; }
+    if (sol.short) { show('КЗ', 'Короткое замыкание! Проверьте провода.', true); return; }
+
+    const rn = sol.dsu.find(redKey);
+    const bn = sol.dsu.find(blackKey);
+    if (!sol.potentials.has(rn) || !sol.potentials.has(bn)) {
+      show('--.--', 'Между этими точками нет напряжения: цепь разомкнута или не подключена к батарейке.', false);
+      return;
+    }
+
+    const volts = Math.abs(sol.potentials.get(rn) - sol.potentials.get(bn)) * SUPPLY_VOLTAGE;
+    let hint = 'Напряжение между выбранными контактами.';
+    if (rn === bn) {
+      hint = 'Щупы подключены к одной точке цепи — напряжение 0,00 В.';
+    } else {
+      const battery = state.nodes.find(n => n.type === 'battery');
+      const onBattery = battery && ((rn === sol.S && bn === sol.T) || (rn === sol.T && bn === sol.S));
+      const topo = checkDividerTopology(sol);
+      const onResistor = state.nodes.find(n => n.type === 'resistor' &&
+        ((state.probes.red === keyOf(n.id, 0) && state.probes.black === keyOf(n.id, 1)) ||
+         (state.probes.red === keyOf(n.id, 1) && state.probes.black === keyOf(n.id, 0))));
+      if (topo.ok && onResistor) {
+        hint = '✓ Совпадает с расчётом: ' + fmt(volts) + ' В на ' + onResistor.code + ' (9 В ÷ ' + topo.n + ').';
+      } else if (onBattery) {
+        hint = 'Напряжение батарейки: ' + fmt(volts) + ' В.';
+      }
+    }
+    show(fmt(volts), hint, false);
+  }
+
+  function armProbe(color) {
+    if (state.armedProbe === color) {
+      state.armedProbe = null;
+    } else {
+      state.armedProbe = color;
+      clearSelection();
+    }
+    updateModeLabel();
+    updateMeter();
+  }
+
+  function attachProbe(color, node, terminal) {
+    state.probes[color] = keyOf(node.id, terminal);
+    state.armedProbe = null;
+    updateModeLabel();
+    updateMeter();
+  }
+
+  function clearProbes() {
+    state.probes.red = null;
+    state.probes.black = null;
+    state.armedProbe = null;
+    updateModeLabel();
+    updateMeter();
+  }
+
+  // ---------- ПРОВОДА ----------
+  function terminalPos(key) {
+    const parts = key.split(':');
+    const node = state.nodes.find(n => n.id === Number(parts[0]));
+    if (!node) return { x: 0, y: 0 };
+    const r = node.termEls[Number(parts[1])].getBoundingClientRect();
+    const s = wiresSvg.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - s.left, y: r.top + r.height / 2 - s.top };
+  }
+
+  function redrawWires() {
+    for (const w of state.wires) {
+      const p1 = terminalPos(w.a);
+      const p2 = terminalPos(w.b);
+      for (const line of [w.hit, w.line]) {
+        line.setAttribute('x1', p1.x.toFixed(1));
+        line.setAttribute('y1', p1.y.toFixed(1));
+        line.setAttribute('x2', p2.x.toFixed(1));
+        line.setAttribute('y2', p2.y.toFixed(1));
+      }
+    }
+  }
+
+  function findWire(k1, k2) {
+    return state.wires.find(w => (w.a === k1 && w.b === k2) || (w.a === k2 && w.b === k1));
+  }
+
+  function addWire(aKey, bKey) {
+    const id = state.nextWireId++;
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'wire-group');
+    const title = document.createElementNS(SVG_NS, 'title');
+    title.textContent = 'Провод. Двойной клик — удалить.';
+    const hit = document.createElementNS(SVG_NS, 'line');
+    hit.setAttribute('class', 'wire-hit');
+    const line = document.createElementNS(SVG_NS, 'line');
+    line.setAttribute('class', 'wire');
+    g.append(title, hit, line);
+    wiresSvg.appendChild(g);
+    const wire = { id, a: aKey, b: bKey, g, hit, line };
+    g.addEventListener('dblclick', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      removeWire(wire);
+    });
+    state.wires.push(wire);
+    redrawWires();
+    return wire;
+  }
+
+  function removeWire(wire) {
+    state.wires = state.wires.filter(w => w !== wire);
+    wire.g.remove();
+    clearSelection();
+    invalidateOutcome();
+    updateMeter();
+  }
+
+  // ---------- ВЫБОР КОНТАКТОВ И ЩУПОВ ----------
+  function setMode(text) { modeLabel.textContent = text; }
+
+  function updateModeLabel() {
+    if (state.armedProbe) {
+      setMode('Режим: выберите контакт для ' + (state.armedProbe === 'red' ? 'красного' : 'чёрного') + ' щупа');
+    } else if (state.selected) {
+      setMode('Режим: выберите второй контакт');
+    } else {
+      setMode('Режим: сборка цепи');
+    }
+  }
+
+  function clearSelection() {
+    if (state.selected) {
+      state.selected.el.classList.remove('active');
+      state.selected.el.setAttribute('aria-pressed', 'false');
+      state.selected = null;
+    }
+    updateModeLabel();
+  }
+
+  function handleTerminalClick(node, terminal, el) {
+    if (state.armedProbe) {
+      attachProbe(state.armedProbe, node, terminal);
+      return;
+    }
+
+    const key = keyOf(node.id, terminal);
+    if (!state.selected) {
+      invalidateOutcome();
+      state.selected = { key, el };
+      el.classList.add('active');
+      el.setAttribute('aria-pressed', 'true');
+      updateModeLabel();
+      return;
+    }
+
+    if (state.selected.key === key) { clearSelection(); return; }
+
+    const firstKey = state.selected.key;
+    const firstNodeId = Number(firstKey.split(':')[0]);
+    if (firstNodeId === node.id) {
+      showFeedback('info', 'Два контакта одного элемента соединять нельзя. Выберите контакт другого элемента.');
+      return;
+    }
+    if (findWire(firstKey, key)) {
+      showFeedback('info', 'Эти контакты уже соединены. Выберите другую пару контактов.');
+      clearSelection();
+      return;
+    }
+
+    clearSelection();
+    invalidateOutcome();
+    addWire(firstKey, key);
+    updateMeter();
+  }
+
+  // ---------- РАЗМЕЩЕНИЕ ЭЛЕМЕНТОВ ----------
+  function clampNodePosition(x, y) {
+    const maxX = Math.max(EDGE_PAD, canvas.clientWidth - NODE_W - EDGE_PAD);
+    const maxY = Math.max(EDGE_PAD, canvas.clientHeight - NODE_H - EDGE_PAD);
+    return {
+      x: Math.round(Math.min(Math.max(EDGE_PAD, x), maxX)),
+      y: Math.round(Math.min(Math.max(EDGE_PAD, y), maxY))
+    };
+  }
+
+  function toCanvasPoint(clientX, clientY) {
+    const r = wiresSvg.getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  }
+
+  function updatePlaceholder() {
+    placeholder.hidden = state.nodes.length > 0;
+  }
+
+  function countResistors() { return state.nodes.filter(n => n.type === 'resistor').length; }
+
+  function updateCounter() {
+    const count = countResistors();
+    resistorCountEl.textContent = count + ' / ' + MAX_RESISTORS;
+    resistorCounter.classList.toggle('is-full', count >= MAX_RESISTORS);
+    const resItem = paletteList.querySelector('.item[data-type="resistor"]');
+    const batItem = paletteList.querySelector('.item[data-type="battery"]');
+    if (resItem) resItem.classList.toggle('is-limit', count >= MAX_RESISTORS);
+    if (batItem) batItem.classList.toggle('is-limit', state.nodes.some(n => n.type === 'battery'));
+  }
+
+  function buildSlots() {
+    const W = canvas.clientWidth;
+    const H = canvas.clientHeight;
+    const cols = Math.max(1, Math.floor((W - 2 * EDGE_PAD + GAP_X) / (NODE_W + GAP_X)));
+    const rows = Math.ceil(SLOT_COUNT / cols);
+    const totalH = rows * NODE_H + (rows - 1) * GAP_Y;
+    const startY = Math.max(EDGE_PAD, Math.round((H - totalH) / 2));
+    const slots = [];
+    for (let r = 0; r < rows; r++) {
+      const count = Math.min(cols, SLOT_COUNT - r * cols);
+      const rowW = count * NODE_W + (count - 1) * GAP_X;
+      const startX = Math.round((W - rowW) / 2);
+      for (let c = 0; c < count; c++) {
+        slots.push({ x: startX + c * (NODE_W + GAP_X), y: startY + r * (NODE_H + GAP_Y) });
+      }
+    }
+    return slots;
+  }
+
+  function findNextSlot() {
+    const isBusy = (x, y) => state.nodes.some(n => Math.abs(n.x - x) < NODE_W + 12 && Math.abs(n.y - y) < NODE_H + 12);
+    for (const slot of buildSlots()) {
+      if (!isBusy(slot.x, slot.y)) return slot;
+    }
+    // Резервный поиск на случай, если элементы перетащили и они заняли все готовые места.
+    const maxX = Math.max(EDGE_PAD, canvas.clientWidth - NODE_W - EDGE_PAD);
+    const maxY = Math.max(EDGE_PAD, canvas.clientHeight - NODE_H - EDGE_PAD);
+    for (let y = EDGE_PAD; y <= maxY + 0.001; y += 10) {
+      for (let x = EDGE_PAD; x <= maxX + 0.001; x += 10) {
+        const free = state.nodes.every(n => Math.abs(n.x - x) >= NODE_W + 20 || Math.abs(n.y - y) >= NODE_H + 20);
+        if (free) return { x: Math.round(x), y: Math.round(y) };
+      }
+    }
+    return { x: EDGE_PAD, y: EDGE_PAD };
+  }
+
+  function nextResistorNumber() {
+    for (let i = 1; i <= MAX_RESISTORS; i++) {
+      if (!state.nodes.some(n => n.type === 'resistor' && n.code === 'R' + i)) return i;
+    }
+    return 0;
+  }
+
+  function addNode(type, x, y) {
+    if (!TYPES[type]) return null;
+    const def = TYPES[type];
+    const id = state.nextNodeId++;
+    let code;
+    if (type === 'battery') code = 'BT1';
+    else {
+      const num = nextResistorNumber();
+      if (!num) return null;
+      code = 'R' + num;
+    }
+    const pos = clampNodePosition(x, y);
+    const el = document.createElement('div');
+    el.className = 'node node--' + type;
+    el.dataset.id = String(id);
+    el.dataset.type = type;
+    el.dataset.code = code;
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', def.name + ' на поле');
+    el.style.left = pos.x + 'px';
+    el.style.top = pos.y + 'px';
+    el.innerHTML =
+      '<button type="button" class="term term--left" data-terminal="0" aria-label="Левый контакт: ' + def.name + '" aria-pressed="false"></button>' +
+      '<span class="node-icon">' + def.icon + '</span>' +
+      '<span class="node-name">' + def.label + '</span>' +
+      '<button type="button" class="term term--right" data-terminal="1" aria-label="Правый контакт: ' + def.name + '" aria-pressed="false"></button>';
+
+    const node = {
+      id, type, code, x: pos.x, y: pos.y, el,
+      termEls: [el.querySelector('.term--left'), el.querySelector('.term--right')]
+    };
+    node.termEls.forEach((term, terminal) => {
+      term.addEventListener('click', (event) => {
+        event.stopPropagation();
+        handleTerminalClick(node, terminal, term);
+      });
+    });
+    el.addEventListener('pointerdown', (event) => startNodeDrag(node, event));
+    el.addEventListener('dblclick', (event) => {
+      if (event.target.closest('.term')) return;
+      if (Date.now() - lastMovedDragEnd < 350) return;
+      removeNode(node);
+    });
+
+    canvas.appendChild(el);
+    state.nodes.push(node);
+    invalidateOutcome();
+    updatePlaceholder();
+    updateCounter();
+    updateMeter();
+    return node;
+  }
+
+  function tryAddFromPalette(type, dropPoint) {
+    if (type === 'battery') {
+      if (state.nodes.some(n => n.type === 'battery')) {
+        hideResult();
+        showFeedback('info', 'В этой задаче одна батарейка 9 В — она уже на плате.');
+        return false;
+      }
+    } else if (type === 'resistor') {
+      if (countResistors() >= MAX_RESISTORS) {
+        hideResult();
+        showFeedback('info', 'Уже добавлено 5 резисторов — это максимум. Удалите лишний двойным кликом, если нужно.');
+        return false;
+      }
+    } else return false;
+
+    const slot = dropPoint || findNextSlot();
+    addNode(type, slot.x, slot.y);
+    return true;
+  }
+
+  function removeNode(node) {
+    if (state.probes.red && state.probes.red.startsWith(node.id + ':')) state.probes.red = null;
+    if (state.probes.black && state.probes.black.startsWith(node.id + ':')) state.probes.black = null;
+    if (state.selected && state.selected.key.startsWith(node.id + ':')) clearSelection();
+    const attached = state.wires.filter(w => w.a.startsWith(node.id + ':') || w.b.startsWith(node.id + ':'));
+    for (const w of attached) w.g.remove();
+    state.wires = state.wires.filter(w => !attached.includes(w));
+    state.nodes = state.nodes.filter(n => n !== node);
+    node.el.remove();
+    invalidateOutcome();
+    updatePlaceholder();
+    updateCounter();
+    updateModeLabel();
+    updateMeter();
+  }
+
+  // ---------- ПЕРЕТАСКИВАНИЕ ЭЛЕМЕНТОВ ----------
+  function startNodeDrag(node, event) {
+    if (event.target.closest('.term')) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (drag) return;
+    const r = wiresSvg.getBoundingClientRect();
+    drag = {
+      node,
+      pointerId: event.pointerId,
+      dx: event.clientX - r.left - node.x,
+      dy: event.clientY - r.top - node.y,
+      startX: event.clientX,
+      startY: event.clientY,
+      pointerType: event.pointerType,
+      moved: false
+    };
+    try { node.el.setPointerCapture(event.pointerId); } catch (error) { /* синтетические события */ }
+    node.el.classList.add('dragging');
+  }
+
+  function onPointerMove(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (!drag.moved) {
+      const slop = drag.pointerType === 'mouse' ? 3 : 10;
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <= slop) return;
+      drag.moved = true;
+    }
+    const r = wiresSvg.getBoundingClientRect();
+    const pos = clampNodePosition(event.clientX - r.left - drag.dx, event.clientY - r.top - drag.dy);
+    drag.node.x = pos.x;
+    drag.node.y = pos.y;
+    drag.node.el.style.left = pos.x + 'px';
+    drag.node.el.style.top = pos.y + 'px';
+    redrawWires();
+  }
+
+  function onPointerUp(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const finished = drag;
+    drag = null;
+    finished.node.el.classList.remove('dragging');
+    try { finished.node.el.releasePointerCapture(event.pointerId); } catch (error) { /* уже снят */ }
+    if (event.type === 'pointercancel') return;
+    if (finished.moved) lastMovedDragEnd = Date.now();
+  }
+
+  function fitNodesToCanvas() {
+    if (canvas.clientWidth < NODE_W + 2 * EDGE_PAD || canvas.clientHeight < NODE_H + 2 * EDGE_PAD) return;
+    for (const n of state.nodes) {
+      const pos = clampNodePosition(n.x, n.y);
+      if (pos.x !== n.x || pos.y !== n.y) {
+        n.x = pos.x;
+        n.y = pos.y;
+        n.el.style.left = pos.x + 'px';
+        n.el.style.top = pos.y + 'px';
+      }
+    }
+  }
+
+  // ---------- ОЧИСТКА ----------
+  function clearAll() {
+    clearSelection();
+    state.probes.red = null;
+    state.probes.black = null;
+    state.armedProbe = null;
+    for (const w of state.wires) w.g.remove();
+    for (const n of state.nodes) n.el.remove();
+    state.wires = [];
+    state.nodes = [];
+    state.nextNodeId = 1;
+    state.nextWireId = 1;
+    invalidateOutcome();
+    updatePlaceholder();
+    updateCounter();
+    updateModeLabel();
+    updateMeter();
+  }
+
+  // ---------- ПАЛИТРА ----------
+  for (const [type, info] of Object.entries(TYPES)) {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.dataset.type = type;
+    item.draggable = true;
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', 'Добавить: ' + info.name);
+    item.title = 'Перетащите на поле или нажмите, чтобы добавить';
+    item.innerHTML = '<span class="item-icon">' + info.icon + '</span>' +
+      '<span class="item-name">' + info.short + '</span>' +
+      '<span class="item-code" aria-hidden="true">' + info.tag + '</span>';
+
+    item.addEventListener('click', () => {
+      if (suppressPaletteClick) return;
+      tryAddFromPalette(type);
+    });
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        tryAddFromPalette(type);
+      }
+    });
+    item.addEventListener('dragstart', (event) => {
+      suppressPaletteClick = false;
+      if (event.dataTransfer) {
+        event.dataTransfer.setData('text/plain', type);
+        event.dataTransfer.effectAllowed = 'copy';
+      }
+      item.classList.add('is-dragging');
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('is-dragging');
+      canvas.classList.remove('drop-target');
+      suppressPaletteClick = true;
+      setTimeout(() => { suppressPaletteClick = false; }, 80);
+    });
+    paletteList.appendChild(item);
+  }
+
+  canvas.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+    canvas.classList.add('drop-target');
+  });
+  canvas.addEventListener('dragleave', (event) => {
+    if (!canvas.contains(event.relatedTarget)) canvas.classList.remove('drop-target');
+  });
+  canvas.addEventListener('drop', (event) => {
+    event.preventDefault();
+    canvas.classList.remove('drop-target');
+    const raw = event.dataTransfer ? event.dataTransfer.getData('text/plain') : '';
+    if (!TYPES[raw]) return;
+    const p = toCanvasPoint(event.clientX, event.clientY);
+    tryAddFromPalette(raw, { x: p.x - NODE_W / 2, y: p.y - NODE_H / 2 });
+  });
+
+  // ---------- ОБЩИЕ ОБРАБОТЧИКИ ----------
+  document.getElementById('btnCheck').addEventListener('click', checkDivider);
+  document.getElementById('btnClear').addEventListener('click', clearAll);
+  probeRedBtn.addEventListener('click', () => armProbe('red'));
+  probeBlackBtn.addEventListener('click', () => armProbe('black'));
+  probeClearBtn.addEventListener('click', clearProbes);
+
+  canvas.addEventListener('click', (event) => {
+    if (event.target === canvas || event.target === wiresSvg) {
+      if (state.armedProbe) {
+        state.armedProbe = null;
+        updateModeLabel();
+        updateMeter();
+      } else if (state.selected) {
+        clearSelection();
+      }
+    }
+  });
+
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (state.armedProbe) {
+      state.armedProbe = null;
+      updateModeLabel();
+      updateMeter();
+    } else if (state.selected) {
+      clearSelection();
+    }
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      fitNodesToCanvas();
+      redrawWires();
+    }).observe(canvas);
+  } else {
+    window.addEventListener('resize', () => { fitNodesToCanvas(); redrawWires(); });
+  }
+
+  updatePlaceholder();
+  updateCounter();
+  updateModeLabel();
+  updateMeter();
+
+  // Открытый API для автоматических проверок страницы.
+  window.__dividerLab = {
+    getState: () => state,
+    solveNetwork,
+    checkDividerTopology,
+    evaluateDivider,
+    updateMeter,
+    checkDivider,
+    clearAll,
+    addNode,
+    tryAddFromPalette,
+    addWire,
+    removeWire,
+    removeNode,
+    clearProbes,
+    armProbe,
+    attachProbe,
+    redrawWires
+  };
+})();
+
+</script>
+
+</body>
+</html>
